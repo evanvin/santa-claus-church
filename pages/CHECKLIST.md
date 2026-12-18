@@ -9,11 +9,11 @@
 - [X] Add page for sacred text
 - [X] Make sure the loading screen is uncommented
   - [X] Figure out why loading screen is no longer working
-- [ ] Add google tracking
-- [ ] look into robot.txt
+- [X] Add google tracking
+- [X] look into robot.txt
 - [ ] finish video stuff
 - [ ] tracker
-  - [ ] Remove proxy stuff
+  - [X] Remove proxy stuff
   - [X] Update how presents delivered is at start
   - [X] Switch map tiles to a free one since mapbox is keeping track of my tile usage
 - [X] Update email subscribe endpoint

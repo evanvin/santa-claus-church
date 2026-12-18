@@ -1,13 +1,16 @@
 function Subscribe() {
   let emailInput = document.getElementById("email-input");
-  let val = emailInput.value;
-  emailInput.value = "Thank You!";
+  let val = emailInput.value.trim();
+
+  // Let the browser show its own "please enter an email" bubble
+  if (val === "" || !emailInput.checkValidity()) {
+    emailInput.reportValidity();
+    return;
+  }
 
   let submitButton = document.getElementById("submit");
   submitButton.disabled = true;
 
-  url =
-    "https://cors-anywhere.herokuapp.com/https://clovereartquakedog.pythonanywhere.com/santa/email/sub";
   url = "https://clovereartquakedog.pythonanywhere.com/santa/email/sub";
   $.ajax({
     headers: { Accept: "application/json" },
@@ -16,11 +19,15 @@ function Subscribe() {
     data: {
       email: val,
     },
-    dataType: "json",
+    dataType: "text",
+    timeout: 20000,
     success: function (data, textStatus, request) {
+      emailInput.value = "";
+      emailInput.placeholder = "Thank You!";
       submitButton.disabled = false;
     },
     error: function (jqXHR, textStatus, errorThrown) {
+      emailInput.placeholder = "Something went wrong, try again!";
       submitButton.disabled = false;
     },
   });

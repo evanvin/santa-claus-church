@@ -88,7 +88,8 @@ DepartureBoard.prototype.setMobileValue = function (
 
   if (!isMessage) {
     // hide main message
-    messageElement.classList.toggle("hide");
+    messageElement.classList.add("hide");
+    tripDetailElement.classList.remove("hide");
 
     const isFlying = currentStop == "Flying";
 
@@ -123,7 +124,8 @@ DepartureBoard.prototype.setMobileValue = function (
     ).textContent = presentsDelivered;
   } else {
     // hide trip details
-    tripDetailElement.classList.toggle("hide");
+    tripDetailElement.classList.add("hide");
+    messageElement.classList.remove("hide");
 
     messageElement.innerHTML = "";
 

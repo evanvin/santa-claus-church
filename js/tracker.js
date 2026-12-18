@@ -96,7 +96,8 @@ function getCurrentTimeInSecs() {
     // Santa is still delivering
     let dif = now.getTime() - santaLiftOff.getTime();
 
-    let seconds = dif / 1000;
+    // Backend only accepts whole seconds
+    let seconds = Math.floor(dif / 1000);
     return Math.abs(seconds);
   }
 
@@ -129,17 +130,12 @@ function startup() {
     board.setMobileValue(true, values);
   } else {
     // Santa is in flight
-    url =
-      "https://cors-anywhere.herokuapp.com/https://clovereartquakedog.pythonanywhere.com/santa/route/58";
     url = `https://clovereartquakedog.pythonanywhere.com/santa/route/${seconds}`;
     $.ajax({
       headers: { Accept: "application/json" },
       type: "GET",
       url: url,
-      // crossDomain: true,
-      beforeSend: function (xhr) {
-        xhr.withCredentials = true;
-      },
+      timeout: 20000,
       success: function (data, textStatus, request) {
         sleigh = L.Marker.movingMarker(data.routes, data.durations, {
           icon: sleighIcon,
@@ -151,9 +147,19 @@ function startup() {
         }
 
         sleigh.start();
+        map.panTo(sleigh.getLatLng());
       },
       error: function (xhr, ajaxOptions, thrownError) {
         console.error(thrownError);
+
+        const values = [
+          "Ho Ho Ho! We lost Santa's signal in the clouds.",
+          "",
+          "Try refreshing the page in a minute!",
+        ];
+
+        board.setValue(values);
+        board.setMobileValue(true, values);
       },
     });
   }
