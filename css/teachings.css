@@ -441,6 +441,13 @@ body {
   opacity: 1;
 }
 
+.js-book .book-area,
+.js-book .book-controls {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .js-book .book-area {
   display: block;
   position: fixed;
@@ -495,12 +502,15 @@ body {
   opacity: 0;
   transition: opacity 0.6s ease;
 }
-.book-ready .book-controls {
-  opacity: 0.7;
+/* The controls fade away while you read, and come back when you reach
+   for them: a mouse move, a tap, a key, or keyboard focus */
+.book-ready.controls-awake .book-controls {
+  opacity: 0.75;
 }
 .book-ready .book-controls:hover,
 .book-ready .book-controls:focus-within {
   opacity: 1;
+  transition-duration: 0.2s;
 }
 .book-controls button {
   width: 40px;
@@ -518,9 +528,35 @@ body {
   cursor: default;
 }
 .book-controls span {
-  min-width: 150px;
+  min-width: 130px;
   text-align: center;
   font-style: italic;
-  font-size: 18px;
-  color: rgba(246, 236, 212, 0.75);
+  font-size: 15px;
+  color: rgba(246, 236, 212, 0.55);
+}
+
+/* A one-time hint for first visits */
+.book-hint {
+  display: none;
+}
+.js-book .book-hint {
+  display: block;
+  position: fixed;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  padding: 0 16px;
+  white-space: nowrap;
+  font-style: italic;
+  font-size: 19px;
+  color: rgba(251, 215, 132, 0.85);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.book-ready .book-hint.show {
+  opacity: 1;
 }

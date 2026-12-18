@@ -1261,7 +1261,10 @@ async function start() {
   // --------------------------------------------------
   // THE LANTERN
   // --------------------------------------------------
+  // About as tall as the book's page is wide, like a real lantern on a desk
+  const LANTERN_SCALE = 1.25;
   const lantern = new THREE.Group();
+  lantern.scale.setScalar(LANTERN_SCALE);
   // Gilded brass
   const metal = new THREE.MeshStandardMaterial({ color: 0xc09040, roughness: 0.34, metalness: 1, envMap: roomEnv, envMapIntensity: 1.1 });
   const lBase = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.11, 0.035, 24), metal);
@@ -1303,6 +1306,289 @@ async function start() {
   lBase.castShadow = true;
   scene.add(lantern);
 
+  // --------------------------------------------------
+  // ON THE TABLE: a few of His things around the book
+  // --------------------------------------------------
+  const gold = metal;
+  const objects = new THREE.Group();
+  scene.add(objects);
+  function place(obj, x, z, turn) {
+    obj.position.set(x, 0, z);
+    obj.rotation.y = turn || 0;
+    obj.traverse(function (o) {
+      if (o.isMesh && o.castShadow !== false) {
+        o.castShadow = o.userData.noShadow ? false : true;
+        o.receiveShadow = true;
+      }
+    });
+    objects.add(obj);
+    return obj;
+  }
+  function canvasTex(c, repeat) {
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    if (repeat) {
+      t.wrapS = THREE.RepeatWrapping;
+      t.repeat.x = repeat;
+    }
+    return t;
+  }
+
+  // His spectacles: round gold wire, arms folded, lying beside the book
+  const specs = new THREE.Group();
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.07, envMap: roomEnv, envMapIntensity: 2.5, depthWrite: false });
+  [-1, 1].forEach(function (side) {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.0035, 8, 32), gold);
+    rim.rotation.x = -Math.PI / 2;
+    rim.position.set(side * 0.05, 0.006, 0);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.041, 32), glassMat);
+    lens.rotation.x = -Math.PI / 2;
+    lens.position.set(side * 0.05, 0.0065, 0);
+    lens.userData.noShadow = true;
+    // Arms folded back across the lenses
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.13, 6), gold);
+    arm.rotation.z = Math.PI / 2;
+    arm.rotation.y = side * 0.18;
+    arm.position.set(-side * 0.012, 0.014, -0.036);
+    const hinge = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 8), gold);
+    hinge.position.set(side * 0.092, 0.008, -0.01);
+    specs.add(rim, lens, arm, hinge);
+  });
+  const bridge = new THREE.Mesh(new THREE.TorusGeometry(0.009, 0.0025, 6, 16, Math.PI), gold);
+  bridge.rotation.x = -Math.PI / 2;
+  bridge.position.set(0, 0.006, -0.02);
+  specs.add(bridge);
+  // Real reading glasses are a good part of a big book's width
+  specs.scale.setScalar(1.9);
+  place(specs, PAGE_W + 0.14, 0.42, -0.35);
+
+  // Sleigh bells riveted to a stitched leather strap
+  const bells = new THREE.Group();
+  const strapCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.36, 0, 0.06),
+    new THREE.Vector3(-0.14, 0, -0.04),
+    new THREE.Vector3(0.1, 0, 0.0),
+    new THREE.Vector3(0.36, 0, 0.1),
+  ]);
+  const strapCanvas = document.createElement('canvas');
+  strapCanvas.width = 512;
+  strapCanvas.height = 64;
+  const sctx = strapCanvas.getContext('2d');
+  sctx.fillStyle = '#4a2416';
+  sctx.fillRect(0, 0, 512, 64);
+  const srand = seeded(41);
+  for (let i = 0; i < 3000; i++) {
+    sctx.fillStyle = srand() < 0.5 ? 'rgba(0,0,0,' + srand() * 0.25 + ')' : 'rgba(255,200,160,' + srand() * 0.06 + ')';
+    sctx.fillRect(srand() * 512, srand() * 64, 2, 2);
+  }
+  sctx.fillStyle = 'rgba(230, 200, 150, 0.75)';
+  for (let x = 4; x < 512; x += 16) {
+    sctx.fillRect(x, 9, 9, 3);
+    sctx.fillRect(x, 52, 9, 3);
+  }
+  const strapMat = new THREE.MeshStandardMaterial({ map: canvasTex(strapCanvas, 4), roughness: 0.6 });
+  // A flat ribbon following the curve
+  const STRAP_W = 0.075;
+  const strapPos = [];
+  const strapUv = [];
+  const strapIdx = [];
+  const steps = 60;
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const at = strapCurve.getPointAt(t);
+    const side = new THREE.Vector3().crossVectors(strapCurve.getTangentAt(t), up).normalize().multiplyScalar(STRAP_W / 2);
+    strapPos.push(at.x + side.x, 0.004, at.z + side.z, at.x - side.x, 0.004, at.z - side.z);
+    strapUv.push(t, 0, t, 1);
+    if (i) {
+      const a = (i - 1) * 2;
+      strapIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  }
+  const strapGeo = new THREE.BufferGeometry();
+  strapGeo.setAttribute('position', new THREE.Float32BufferAttribute(strapPos, 3));
+  strapGeo.setAttribute('uv', new THREE.Float32BufferAttribute(strapUv, 2));
+  strapGeo.setIndex(strapIdx);
+  strapGeo.computeVertexNormals();
+  strapMat.side = THREE.DoubleSide;
+  bells.add(new THREE.Mesh(strapGeo, strapMat));
+  // A brass buckle at one end
+  const buckle = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.005, 6, 4), gold);
+  buckle.rotation.set(-Math.PI / 2, 0, Math.PI / 4);
+  const end0 = strapCurve.getPointAt(0);
+  buckle.position.set(end0.x, 0.008, end0.z);
+  bells.add(buckle);
+
+  // Aged brass: polished enough to shine, not so much that the two lights show as pinpoints
+  const bellGold = new THREE.MeshStandardMaterial({ color: 0xc09040, roughness: 0.48, metalness: 1, envMap: roomEnv, envMapIntensity: 1.5 });
+  // The openings are just darkness, with nothing to catch the light
+  const bellDark = new THREE.MeshBasicMaterial({ color: 0x050302 });
+  function sleighBell(r) {
+    const bell = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), bellGold);
+    bell.add(body);
+    // Seam where the two halves were joined
+    const seam = new THREE.Mesh(new THREE.TorusGeometry(r * 1.005, r * 0.05, 8, 40), bellGold);
+    seam.rotation.x = Math.PI / 2;
+    bell.add(seam);
+    // The slot across the top, with a round hole at each end
+    // A thin cut over the crown, opening into a round hole at each end
+    const cut = new THREE.Mesh(new THREE.TorusGeometry(r * 1.0, r * 0.07, 6, 32, Math.PI * 0.62), bellDark);
+    cut.rotation.z = Math.PI / 2 - Math.PI * 0.31;
+    cut.rotation.y = Math.PI / 2;
+    bell.add(cut);
+    [-1, 1].forEach(function (s) {
+      const a = Math.PI / 2 + s * Math.PI * 0.31;
+      const hole = new THREE.Mesh(new THREE.CircleGeometry(r * 0.17, 16), bellDark);
+      hole.position.set(0, Math.sin(a) * r * 1.002, Math.cos(a) * r * 1.002);
+      hole.lookAt(0, Math.sin(a) * r * 3, Math.cos(a) * r * 3);
+      bell.add(hole);
+    });
+    // Shank riveted down into the strap
+    const shank = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.25, r * 0.35, r * 0.4, 12), bellGold);
+    shank.position.y = -r * 0.95;
+    bell.add(shank);
+    bell.position.y = r * 1.05 + 0.004;
+    return bell;
+  }
+  [0.18, 0.4, 0.62, 0.84].forEach(function (t, i) {
+    const at = strapCurve.getPointAt(t);
+    const bell = sleighBell(0.055);
+    bell.position.x = at.x;
+    bell.position.z = at.z;
+    // Each one turned a little differently, as they'd settle
+    bell.rotation.set(0.55, 0.25 + i * 0.5, 0);
+    bells.add(bell);
+  });
+  // In the lantern's light, where the brass can shine
+  place(bells, -0.52, -PAGE_H / 2 - 0.2, -0.05);
+
+  // A letter addressed to Him, sealed with wax
+  const letterCanvas = document.createElement('canvas');
+  letterCanvas.width = 512;
+  letterCanvas.height = 340;
+  const lctx = letterCanvas.getContext('2d');
+  lctx.fillStyle = '#ece0c4';
+  lctx.fillRect(0, 0, 512, 340);
+  const lrand = seeded(31);
+  for (let i = 0; i < 2500; i++) {
+    lctx.fillStyle = 'rgba(110, 80, 40,' + lrand() * 0.06 + ')';
+    lctx.fillRect(lrand() * 512, lrand() * 340, 2, 1);
+  }
+  lctx.fillStyle = '#2c2218';
+  lctx.textAlign = 'center';
+  lctx.font = 'italic 40px "EB Garamond", Georgia, serif';
+  lctx.fillText('Santa Claus', 256, 170);
+  lctx.font = 'italic 28px "EB Garamond", Georgia, serif';
+  lctx.fillText('The Valley of Tinkatoo', 256, 214);
+  lctx.fillStyle = '#8a2a1d';
+  lctx.fillRect(420, 28, 60, 72);
+  const letter = new THREE.Group();
+  const plainPaper = new THREE.MeshStandardMaterial({ color: 0xd9cba8 });
+  const paperSheet = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.003, 0.2), [
+    plainPaper,
+    plainPaper,
+    new THREE.MeshStandardMaterial({ map: canvasTex(letterCanvas), roughness: 0.9 }),
+    plainPaper,
+    plainPaper,
+    plainPaper,
+  ]);
+  paperSheet.position.y = 0.0015;
+  const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.007, 20), new THREE.MeshStandardMaterial({ color: 0x8e1a14, roughness: 0.35 }));
+  seal.position.set(-0.09, 0.006, 0.05);
+  letter.add(paperSheet, seal);
+  place(letter, PAGE_W + 0.2, -0.32, 0.35);
+
+  // A sprig of holly by the lantern
+  const leafCanvas = document.createElement('canvas');
+  leafCanvas.width = 256;
+  leafCanvas.height = 512;
+  const hctx = leafCanvas.getContext('2d');
+  const leafPath = new Path2D();
+  const SPINES = 5;
+  const halfWidth = function (t) {
+    return 96 * Math.pow(Math.sin(Math.PI * t), 0.75);
+  };
+  leafPath.moveTo(128, 24);
+  [1, -1].forEach(function (side) {
+    for (let i = 0; i <= SPINES * 2; i++) {
+      const k = side === 1 ? i : SPINES * 2 - i;
+      const t = 0.05 + (k / (SPINES * 2)) * 0.9;
+      const spike = k % 2 === 1;
+      const w = halfWidth(t) + (spike ? 22 : -10);
+      leafPath.lineTo(128 + side * w, 24 + t * 470 + (spike ? -16 : 0));
+    }
+    leafPath.lineTo(128, side === 1 ? 500 : 24);
+  });
+  leafPath.closePath();
+  const lg = hctx.createLinearGradient(40, 0, 216, 0);
+  lg.addColorStop(0, '#16371a');
+  lg.addColorStop(0.5, '#2c6431');
+  lg.addColorStop(1, '#16371a');
+  hctx.fillStyle = lg;
+  hctx.fill(leafPath);
+  hctx.save();
+  hctx.clip(leafPath);
+  hctx.strokeStyle = 'rgba(160, 190, 110, 0.75)';
+  hctx.lineWidth = 4;
+  hctx.beginPath();
+  hctx.moveTo(128, 24);
+  hctx.lineTo(128, 500);
+  hctx.stroke();
+  hctx.strokeStyle = 'rgba(120, 160, 90, 0.3)';
+  hctx.lineWidth = 2;
+  for (let y = 90; y < 460; y += 52) {
+    hctx.beginPath();
+    hctx.moveTo(128, y);
+    hctx.quadraticCurveTo(170, y - 10, 205, y - 40);
+    hctx.moveTo(128, y);
+    hctx.quadraticCurveTo(86, y - 10, 51, y - 40);
+    hctx.stroke();
+  }
+  hctx.restore();
+  const leafTex = canvasTex(leafCanvas);
+  const leafMat = new THREE.MeshStandardMaterial({ map: leafTex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.22, envMap: roomEnv, envMapIntensity: 0.9 });
+  function hollyLeaf(len) {
+    const geo = new THREE.PlaneGeometry(len * 0.5, len, 10, 20);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i) / (len * 0.25);
+      const y = pos.getY(i) / len;
+      // Folded up along the midrib, with a wave between the spines
+      pos.setZ(i, Math.abs(x) * len * 0.07 + Math.sin(y * 18) * Math.abs(x) * len * 0.025 + y * y * len * 0.08);
+    }
+    geo.computeVertexNormals();
+    geo.rotateX(-Math.PI / 2);
+    const leaf = new THREE.Mesh(geo, leafMat);
+    leaf.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: leafTex, alphaTest: 0.5 });
+    leaf.customDistanceMaterial = new THREE.MeshDistanceMaterial({ map: leafTex, alphaTest: 0.5 });
+    return leaf;
+  }
+  const holly = new THREE.Group();
+  [[0.3, 0], [2.4, 0.004], [4.3, 0.008]].forEach(function (a) {
+    const pivot = new THREE.Group();
+    const leaf = hollyLeaf(0.2);
+    leaf.position.set(0, 0.006 + a[1], -0.11);
+    pivot.add(leaf);
+    pivot.rotation.y = a[0];
+    holly.add(pivot);
+  });
+  const twig = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.007, 0.12, 8), new THREE.MeshStandardMaterial({ color: 0x3b2a1a, roughness: 0.8 }));
+  twig.rotation.set(Math.PI / 2, 0, 0.8);
+  twig.position.set(0.03, 0.008, 0.04);
+  holly.add(twig);
+  const berryMat = new THREE.MeshStandardMaterial({ color: 0xb0141c, roughness: 0.12, envMap: roomEnv, envMapIntensity: 1.2 });
+  const calyx = new THREE.MeshStandardMaterial({ color: 0x1a0d08, roughness: 0.7 });
+  [[0, 0], [0.026, 0.012], [-0.016, 0.024], [0.008, -0.026]].forEach(function (b) {
+    const berry = new THREE.Mesh(new THREE.SphereGeometry(0.017, 16, 12), berryMat);
+    berry.position.set(b[0], 0.03, b[1]);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.0035, 6, 6), calyx);
+    dot.position.set(b[0], 0.047, b[1]);
+    holly.add(berry, dot);
+  });
+  place(holly, -PAGE_W - 0.24, 0.48, 0.6);
+
   const LIGHT = 10;
   const light = new THREE.PointLight(0xffa24d, LIGHT, 0, 2);
   light.castShadow = true;
@@ -1324,8 +1610,8 @@ async function start() {
   const cam = { x: 0.55, dist: 4, ready: false };
 
   function placeLantern() {
-    if (portrait()) lantern.position.set(-0.32, 0, -PAGE_H / 2 - 0.42);
-    else lantern.position.set(-PAGE_W - 0.42, 0, -0.62);
+    if (portrait()) lantern.position.set(-0.32, 0, -PAGE_H / 2 - 0.5);
+    else lantern.position.set(-PAGE_W - 0.46, 0, -0.72);
   }
 
   function cameraGoal() {
@@ -1475,6 +1761,52 @@ async function start() {
     if (e.pointerType === 'mouse' && !drag) pointer = null;
   });
 
+  // Controls fade away while you read and wake when you reach for them
+  let idleTimer;
+  function wake(delay) {
+    root.classList.add('controls-awake');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      root.classList.remove('controls-awake');
+    }, typeof delay === 'number' ? delay : 3000);
+  }
+  ['pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(function (type) {
+    window.addEventListener(type, function () {
+      wake();
+    }, { passive: true });
+  });
+
+  // A one-time hint for first visits, gone after the first page turn
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  const hint = document.createElement('p');
+  hint.className = 'book-hint';
+  hint.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(hint);
+  let hintDone = false;
+  try {
+    hintDone = localStorage.getItem('bookHintSeen') === '1';
+  } catch (e) {
+    // Storage blocked; the hint just shows again next time
+  }
+  function updateHint() {
+    if (hintDone) return;
+    if (isOpen() && turned() > 0) {
+      hintDone = true;
+      hint.classList.remove('show');
+      try {
+        localStorage.setItem('bookHintSeen', '1');
+      } catch (e) {
+        // Storage blocked
+      }
+      return;
+    }
+    const text = !isOpen()
+      ? touch ? 'Tap the cover to open' : 'Click the cover to open'
+      : touch ? 'Tap or swipe to turn the page' : 'Click a page to turn it, or drag it';
+    if (hint.textContent !== text) hint.textContent = text;
+    hint.classList.add('show');
+  }
+
   prevButton.addEventListener('click', prev);
   nextButton.addEventListener('click', next);
   document.addEventListener('keydown', function (e) {
@@ -1564,7 +1896,7 @@ async function start() {
     // Lantern flicker
     const n = reduceMotion ? 0 : noise(t * 2.4);
     const n2 = reduceMotion ? 0 : noise(t * 5.1 + 3);
-    const flamePos = new THREE.Vector3(0, 0.13, 0).add(lantern.position);
+    const flamePos = new THREE.Vector3(0, 0.13 * LANTERN_SCALE, 0).add(lantern.position);
     light.position.set(flamePos.x + n2 * 0.004, flamePos.y + 0.02 + n * 0.003, flamePos.z);
     light.intensity = LIGHT * (0.86 + 0.1 * n + 0.04 * n2);
     flame.scale.set(1 + n2 * 0.08, 2.3 + n * 0.25, 1 + n2 * 0.08);
@@ -1603,6 +1935,7 @@ async function start() {
     camera.lookAt(cam.x, 0, lookZ);
 
     updateLabel();
+    updateHint();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -1611,6 +1944,8 @@ async function start() {
     frame(now);
     root.classList.add('book-ready');
     if (status) status.hidden = true;
+    // Show the controls a little longer when the book first appears
+    wake(6000);
   });
 }
 
