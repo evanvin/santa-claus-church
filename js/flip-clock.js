@@ -110,7 +110,14 @@ function Clock(countdown, callback) {
 let deadline = new Date(Date.parse(new Date()) + 12 * 24 * 60 * 60 * 1000);
 deadline = new CountdownTime();
 let c = new Clock(deadline, function () {
-  alert('countdown complete');
+  // He's in the air: point people to the tracker instead of counting down
+  // The "Only" label before the clock and the line after it
+  const titles = document.querySelectorAll('.small-title-1');
+  if (titles[0]) titles[0].textContent = 'Lift-off!';
+  if (titles[1]) {
+    titles[1].innerHTML =
+      'Santa has taken off! <a href="pages/tracker.html">Follow His sleigh on the tracker &rarr;</a>';
+  }
 });
 
 document.getElementById('countdown').appendChild(c.el);
