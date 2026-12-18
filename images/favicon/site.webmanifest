@@ -1,19 +1,21 @@
 {
-    "name": "Santa Claus",
+    "name": "Church of Santa Claus",
     "short_name": "Santa Claus",
     "icons": [
         {
-            "src": "/android-chrome-192x192.png",
+            "src": "/images/favicon/android-chrome-192x192.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/android-chrome-512x512.png",
+            "src": "/images/favicon/android-chrome-512x512.png",
             "sizes": "512x512",
             "type": "image/png"
         }
     ],
-    "theme_color": "#ffffff",
+    "theme_color": "#18a76b",
     "background_color": "#ffffff",
-    "display": "standalone"
+    "display": "standalone",
+    "description": "The Church of Santa Claus is a community that follows the teachings of Santa. Count down to Christmas Eve and track Santa's sleigh live around the world.",
+    "start_url": "/"
 }

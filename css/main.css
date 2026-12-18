@@ -1042,31 +1042,41 @@ a {
 
 @font-face {
   font-family: 'Sans Serif';
-  src: url('../fonts/SansSerif-Bold.ttf') format('truetype');
+  src: url('../fonts/SansSerif-Bold.woff2') format('woff2'),
+    url('../fonts/SansSerif-Bold.ttf') format('truetype');
+  font-display: swap;
   font-weight: 700;
   font-style: normal;
 }
 @font-face {
   font-family: 'Sans Serif';
-  src: url('../fonts/SansSerif-ExtraBold.ttf') format('truetype');
+  src: url('../fonts/SansSerif-ExtraBold.woff2') format('woff2'),
+    url('../fonts/SansSerif-ExtraBold.ttf') format('truetype');
+  font-display: swap;
   font-weight: 800;
   font-style: normal;
 }
 @font-face {
   font-family: 'Sans Serif';
-  src: url('../fonts/SansSerif-Medium.ttf') format('truetype');
+  src: url('../fonts/SansSerif-Medium.woff2') format('woff2'),
+    url('../fonts/SansSerif-Medium.ttf') format('truetype');
+  font-display: swap;
   font-weight: 500;
   font-style: normal;
 }
 @font-face {
   font-family: 'Serif Display';
-  src: url('../fonts/SerifDisplay-Semibold.otf') format('opentype');
+  src: url('../fonts/SerifDisplay-Semibold.woff2') format('woff2'),
+    url('../fonts/SerifDisplay-Semibold.otf') format('opentype');
+  font-display: swap;
   font-weight: 600;
   font-style: normal;
 }
 @font-face {
   font-family: 'Serif Display';
-  src: url('../fonts/SerifDisplay-Bold.otf') format('opentype');
+  src: url('../fonts/SerifDisplay-Bold.woff2') format('woff2'),
+    url('../fonts/SerifDisplay-Bold.otf') format('opentype');
+  font-display: swap;
   font-weight: 700;
   font-style: normal;
 }
