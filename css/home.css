@@ -1,0 +1,779 @@
+/* ---------------------------------------
+ Church of Santa Claus: home page
+ The same lantern-lit world as the Book of Claus
+----------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../fonts/EBGaramond.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../fonts/EBGaramond-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Serif Display';
+  src: url('../fonts/SerifDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sans Serif';
+  src: url('../fonts/SansSerif-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --night: #0b0806;
+  --wood: #1a110b;
+  --cream: #f3e7cf;
+  --muted: rgba(243, 231, 207, 0.7);
+  --gold: #e2b65e;
+  --gold-bright: #f3d58a;
+  --gold-deep: #a87a2a;
+  --rule: rgba(226, 182, 94, 0.35);
+  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --display: 'Serif Display', Georgia, serif;
+  --sans: 'Sans Serif', Arial, sans-serif;
+  --lantern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Ccircle cx='12' cy='3.2' r='2.2' fill='none' stroke='%23c9973f' stroke-width='1.4'/%3E%3Cpath d='M7 8.5h10l-2.2-3H9.2z' fill='%23c9973f'/%3E%3Crect x='6' y='8.5' width='12' height='15.5' rx='2' fill='%23f3d58a' stroke='%23c9973f' stroke-width='1.6'/%3E%3Cpath d='M12 11.5c2.4 3.2 2.4 6.4 0 8.6-2.4-2.2-2.4-5.4 0-8.6z' fill='%23e0782f'/%3E%3Cpath d='M6.5 24h11l-1.6 3.2H8.1z' fill='%23c9973f'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--gold);
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 50px);
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+.kicker {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 14px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------
+ BUTTONS AND LINKS
+----------------------------------------- */
+.button {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: 4px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+.button-gold {
+  color: #1d1208;
+  background: linear-gradient(180deg, var(--gold-bright), #c9973f);
+  box-shadow: 0 6px 24px rgba(226, 160, 70, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.button-gold:hover {
+  box-shadow: 0 8px 32px rgba(226, 160, 70, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.button-ghost {
+  color: var(--gold-bright);
+  border: 1px solid rgba(226, 182, 94, 0.6);
+  background: rgba(11, 8, 6, 0.35);
+}
+.button-ghost:hover {
+  background: rgba(226, 182, 94, 0.12);
+}
+
+.text-link {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+}
+.text-link:hover {
+  border-bottom-color: var(--gold);
+}
+
+/* A rule with a little lantern in the middle, as in the Book */
+.ornament {
+  height: 32px;
+  max-width: 360px;
+  margin: 0 auto;
+  background: var(--lantern) center / 18px 24px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 24px) 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 24px) 1px no-repeat;
+}
+
+/* ---------------------------------------
+ HEADER
+----------------------------------------- */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px clamp(20px, 5vw, 64px);
+}
+.logo img {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 34px);
+}
+.nav a {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.85;
+}
+.nav a:hover {
+  opacity: 1;
+  color: var(--gold-bright);
+}
+.nav .nav-track {
+  color: var(--gold-bright);
+  border: 1px solid rgba(226, 182, 94, 0.55);
+  border-radius: 4px;
+  padding: 8px 14px;
+  opacity: 1;
+}
+
+/* ---------------------------------------
+ HERO
+----------------------------------------- */
+.hero {
+  position: relative;
+  min-height: min(100svh, 1000px);
+  min-height: min(100vh, 1000px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+@supports (min-height: 100svh) {
+  .hero {
+    min-height: min(100svh, 1000px);
+  }
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 8, 6, 0.82) 0%, rgba(11, 8, 6, 0.5) 34%, rgba(11, 8, 6, 0) 58%),
+    linear-gradient(0deg, var(--night) 0%, rgba(11, 8, 6, 0) 22%);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  padding: 120px clamp(24px, 7vw, 120px) 80px;
+}
+.hero h1 {
+  font-size: clamp(46px, 6vw, 84px);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
+}
+.hero-lede {
+  font-size: 22px;
+  color: var(--muted);
+  max-width: 500px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* ---------------------------------------
+ COUNTDOWN: a golden split-flap board
+----------------------------------------- */
+.countdown {
+  text-align: center;
+  padding: clamp(70px, 10vw, 120px) 20px clamp(60px, 8vw, 100px);
+}
+.board {
+  --flap-w: clamp(38px, 6.2vw, 78px);
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 36px);
+  padding: clamp(18px, 3vw, 32px) clamp(18px, 3.5vw, 40px) clamp(14px, 2.4vw, 24px);
+  margin: 14px 0 26px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1f150c, #120c07);
+  border: 1px solid rgba(201, 151, 63, 0.6);
+  box-shadow: inset 0 0 0 6px #150e08, inset 0 0 0 7px rgba(201, 151, 63, 0.3), 0 30px 70px rgba(0, 0, 0, 0.55),
+    0 0 90px rgba(226, 160, 70, 0.08);
+  position: relative;
+}
+/* Brass screws in the corners */
+.board::before,
+.board::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold-deep));
+  box-shadow: 0 calc(100% + 0px) 0 0 transparent;
+}
+.board::before {
+  left: 12px;
+}
+.board::after {
+  right: 12px;
+}
+.board-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.flaps {
+  display: flex;
+  gap: 6px;
+}
+.board-label {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(226, 182, 94, 0.75);
+}
+
+.flap {
+  position: relative;
+  width: var(--flap-w);
+  height: calc(var(--flap-w) * 1.38);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(var(--flap-w) * 1.02);
+  line-height: 1;
+  perspective: calc(var(--flap-w) * 5);
+}
+.flap .half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  color: var(--gold-bright);
+  text-shadow: 0 0 14px rgba(240, 190, 90, 0.35);
+  border: 1px solid rgba(201, 151, 63, 0.4);
+  backface-visibility: hidden;
+}
+.flap .half span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flap .top {
+  top: 0;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #2d2014, #21170e);
+}
+.flap .top span {
+  top: 0;
+}
+.flap .bottom {
+  bottom: 0;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #1c130b, #150e08);
+}
+.flap .bottom span {
+  bottom: 0;
+}
+/* The hinge across the middle, with a brass pin at each end */
+.flap::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-1px);
+  background: #050302;
+  z-index: 4;
+}
+.flap::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-2px);
+  background: radial-gradient(circle at 2px 2px, var(--gold) 1.6px, transparent 2px) left / 4px 4px no-repeat,
+    radial-gradient(circle at 2px 2px, var(--gold) 1.6px, transparent 2px) right / 4px 4px no-repeat;
+  z-index: 5;
+}
+/* The falling flap: the old top folds down, then the new bottom swings into place */
+.flap .fold-top {
+  z-index: 3;
+  transform-origin: bottom;
+  animation: fold-top 0.26s ease-in forwards;
+}
+.flap .fold-bottom {
+  z-index: 3;
+  transform-origin: top;
+  transform: rotateX(90deg);
+  animation: fold-bottom 0.24s 0.26s ease-out forwards;
+}
+@keyframes fold-top {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes fold-bottom {
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+.countdown-text {
+  font-size: 23px;
+  font-style: italic;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto 8px;
+}
+.countdown-text a {
+  font-style: normal;
+}
+.countdown-note {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(243, 231, 207, 0.45);
+}
+
+/* ---------------------------------------
+ SECTIONS
+----------------------------------------- */
+.section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(60px, 9vw, 110px) 24px;
+}
+.section p {
+  color: var(--muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+
+/* A saying set like a lantern-lit plaque */
+.saying {
+  margin: 0;
+  padding: 44px 40px;
+  text-align: center;
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-style: italic;
+  line-height: 1.4;
+  color: #f0d9a6;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(226, 160, 70, 0.16), rgba(226, 160, 70, 0) 70%), var(--wood);
+}
+.saying::before {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 30px;
+  margin: 0 auto 18px;
+  background: var(--lantern) center / contain no-repeat;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(32px, 5vw, 70px);
+  align-items: center;
+  max-width: 1240px;
+}
+.book-image {
+  border-radius: 8px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.excerpt {
+  font-style: italic;
+  font-size: 22px;
+  color: var(--cream) !important;
+}
+.excerpt::first-letter {
+  font-family: var(--display);
+  font-style: normal;
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding: 0.06em 0.1em 0 0;
+  color: #c5442e;
+}
+
+/* ---------------------------------------
+ NUMBERS
+----------------------------------------- */
+.numbers {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 24px clamp(60px, 8vw, 100px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.number {
+  padding: 26px 12px;
+  text-align: center;
+  border-top: 1px solid rgba(226, 182, 94, 0.18);
+}
+.number strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.1;
+  background: linear-gradient(180deg, var(--gold-bright), #c9973f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.number span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 231, 207, 0.55);
+}
+
+/* ---------------------------------------
+ OUR WORK
+----------------------------------------- */
+.workshops {
+  list-style: none;
+  margin: 0;
+  padding: 34px 38px;
+  border-left: 1px solid var(--rule);
+}
+.workshops li {
+  position: relative;
+  padding: 10px 0 10px 32px;
+  font-size: 23px;
+}
+.workshops li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1.05em;
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------
+ TRACK SANTA
+----------------------------------------- */
+.track {
+  text-align: center;
+  max-width: 780px;
+}
+.track p {
+  margin-bottom: 30px;
+}
+
+/* ---------------------------------------
+ NEWSLETTER
+----------------------------------------- */
+.newsletter {
+  max-width: 760px;
+  margin: 0 auto clamp(60px, 8vw, 100px);
+  padding: 56px 32px 44px;
+  text-align: center;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(226, 160, 70, 0.12), rgba(226, 160, 70, 0) 65%), var(--wood);
+}
+.newsletter p {
+  color: var(--muted);
+}
+.subscribe {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin: 26px auto 0;
+}
+.subscribe input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--cream);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(226, 182, 94, 0.45);
+  border-radius: 4px;
+  padding: 12px 16px;
+}
+.subscribe input::placeholder {
+  color: rgba(243, 231, 207, 0.45);
+}
+.subscribe input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.subscribe button {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  color: #1d1208;
+  background: linear-gradient(180deg, var(--gold-bright), #c9973f);
+  border: 0;
+  border-radius: 4px;
+  padding: 0 22px;
+  cursor: pointer;
+}
+.subscribe button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.subscribe-status {
+  min-height: 1.6em;
+  margin: 14px 0 0;
+  font-style: italic;
+}
+
+/* ---------------------------------------
+ FOOTER
+----------------------------------------- */
+.site-footer {
+  border-top: 1px solid rgba(226, 182, 94, 0.18);
+  padding: 44px clamp(20px, 5vw, 64px) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+.footer-brand img {
+  display: block;
+  height: 18px;
+  width: auto;
+  margin-bottom: 12px;
+}
+.footer-brand p {
+  margin: 0;
+  font-style: italic;
+  color: var(--muted);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-links a {
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.8;
+}
+.footer-links a:hover {
+  opacity: 1;
+  color: var(--gold-bright);
+}
+.footer-small {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: rgba(243, 231, 207, 0.45);
+}
+
+/* ---------------------------------------
+ SMALL SCREENS
+----------------------------------------- */
+@media (max-width: 900px) {
+  .split,
+  .book {
+    grid-template-columns: 1fr;
+  }
+  .numbers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .workshops {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 24px 0 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 18.5px;
+  }
+  .site-header {
+    padding: 18px 16px;
+  }
+  .logo img {
+    height: 17px;
+  }
+  .nav a:not(.nav-track) {
+    display: none;
+  }
+  /* On a phone the book sits above the words, instead of behind them */
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+  .hero-image {
+    position: relative;
+    height: 64vh;
+    max-height: 560px;
+    object-position: 74% 50%;
+  }
+  .hero::after {
+    bottom: auto;
+    height: 64vh;
+    max-height: 560px;
+    background: linear-gradient(0deg, var(--night) 0%, rgba(11, 8, 6, 0) 35%),
+      linear-gradient(180deg, rgba(11, 8, 6, 0.6) 0%, rgba(11, 8, 6, 0) 22%);
+  }
+  .hero-content {
+    margin-top: -40px;
+    padding: 0 20px 20px;
+  }
+  .hero-lede {
+    font-size: 19px;
+  }
+  .board {
+    --flap-w: min(30px, 7.4vw);
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 18px 16px 14px;
+  }
+  .flaps {
+    gap: 3px;
+  }
+  .board-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+  .countdown-text {
+    font-size: 20px;
+  }
+  .saying {
+    padding: 34px 24px;
+  }
+  .subscribe {
+    flex-direction: column;
+  }
+  .subscribe button {
+    padding: 13px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flap .fold-top,
+  .flap .fold-bottom {
+    animation: none;
+    display: none;
+  }
+}
