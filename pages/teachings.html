@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="The Book of Claus: the teachings and beliefs of the Church of Santa Claus."
-    />
-    <meta name="robots" content="noindex, follow" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>The Book of Claus | Church of Santa Claus</title>
+    <meta name="description" content="The Book of Claus tells how Santa came to be: a reindeer named Flurry, the Forest of Nimmerdee, the Nimmerfolk, and the hidden Valley of Tinkatoo." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.santaclaus.church/pages/teachings.html" />
     <meta content="The Book of Claus" property="og:title" />
-    <meta content="The Book of Claus: the teachings and beliefs of the Church of Santa Claus." property="og:description" />
+    <meta content="The Book of Claus tells how Santa came to be: a reindeer named Flurry, the Forest of Nimmerdee, the Nimmerfolk, and the hidden Valley of Tinkatoo." property="og:description" />
     <meta content="website" property="og:type" />
     <meta content="https://www.santaclaus.church/pages/teachings.html" property="og:url" />
     <meta content="https://www.santaclaus.church/images/og-image.jpg" property="og:image" />
@@ -16,14 +16,11 @@
     <meta content="630" property="og:image:height" />
     <meta content="Church of Santa Claus" property="og:site_name" />
     <meta content="en_US" property="og:locale" />
-    <meta content="The Book of Claus" name="twitter:title" />
-    <meta content="The Book of Claus: the teachings and beliefs of the Church of Santa Claus." name="twitter:description" />
-    <meta content="https://www.santaclaus.church/images/og-image.jpg" name="twitter:image" />
-    <link rel="canonical" href="https://www.santaclaus.church/pages/teachings.html" />
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <meta name="msapplication-TileColor" content="#da532c" />
-    <meta name="theme-color" content="#18a76b" />
+    <meta content="The Book of Claus" name="twitter:title" />
+    <meta content="The Book of Claus tells how Santa came to be: a reindeer named Flurry, the Forest of Nimmerdee, the Nimmerfolk, and the hidden Valley of Tinkatoo." name="twitter:description" />
+    <meta content="https://www.santaclaus.church/images/og-image.jpg" name="twitter:image" />
+    <meta name="theme-color" content="#0b1d26" />
 
     <link
       rel="apple-touch-icon"
@@ -44,11 +41,24 @@
     />
     <link rel="manifest" href="../images/favicon/site.webmanifest" />
     <link
-      rel="mask-icon"
-      href="../images/favicon/safari-pinned-tab.svg"
-      color="#5bbad5"
+      rel="preload"
+      href="../fonts/EBGaramond.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../css/teachings.css" rel="stylesheet" type="text/css" />
+    <script>
+      document.documentElement.classList.add('js-book');
+      // If the book hasn't opened after a while, show the plain page instead
+      setTimeout(function () {
+        var root = document.documentElement;
+        if (!root.classList.contains('book-ready')) root.classList.remove('js-book');
+      }, 15000);
+    </script>
+    <script nomodule>
+      document.documentElement.classList.remove('js-book');
+    </script>
 
     <!-- Google Tag Manager -->
     <script>
@@ -64,11 +74,9 @@
       })(window, document, 'script', 'dataLayer', 'GTM-P92X2NL');
     </script>
     <!-- End Google Tag Manager -->
-
-    <title>The Book of Claus | Church of Santa Claus</title>
   </head>
 
-  <body class="bg-emerald-400 tracking-wider tracking-normal">
+  <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript
       ><iframe
@@ -79,143 +87,80 @@
       ></iframe
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <nav id="header" class="fixed w-full z-10 top-0 bg-emerald-400">
-      <div
-        class="w-full container mx-auto flex flex-wrap items-center justify-between mt-0 py-4"
-      >
-        <div class="pl-4 flex items-center">
-          <a
-            class="text-base no-underline hover:no-underline"
-            href="../index.html"
-          >
-            <svg
-              class="h-5 pr-3 fill-current text-rose-600"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 493.578 493.578"
-            >
-              <path
-                d="M487.267,225.981c0-17.365-13.999-31.518-31.518-31.518H194.501L305.35,83.615c12.24-12.24,12.24-32.207,0-44.676   L275.592,9.18c-12.24-12.24-32.207-12.24-44.676,0L15.568,224.527c-6.12,6.12-9.256,14.153-9.256,22.262   c0,8.032,3.136,16.142,9.256,22.262l215.348,215.348c12.24,12.239,32.207,12.239,44.676,0l29.758-29.759   c12.24-12.24,12.24-32.207,0-44.676L194.501,299.498h261.094c17.366,0,31.519-14.153,31.519-31.519L487.267,225.981z"
-              />
-            </svg>
-          </a>
-          <a
-            class="text-rose-600 text-base no-underline hover:no-underline font-extrabold text-xl"
-            href="../index.html"
-          >
-            Go Back
-          </a>
-        </div>
-      </div>
-    </nav>
-    <!--Container-->
-    <div
-      class="container w-full flex flex-wrap mx-auto px-2 pt-8 lg:pt-16 mt-8"
-    >
-      <div class="w-full lg:w-1/5 lg:px-6 text-xl text-gray-800 leading-normal">
-        <div class="block lg:hidden sticky inset-0">
-          <button
-            id="menu-toggle"
-            class="flex w-full justify-end px-3 py-3 bg-white lg:bg-transparent border rounded border-gray-600 hover:border-purple-500 appearance-none focus:outline-none"
-          >
-            <svg
-              class="fill-current h-3 float-right"
-              viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
-              />
-            </svg>
-          </button>
-        </div>
-        <div
-          class="w-full sticky inset-0 hidden h-64 lg:h-auto overflow-x-hidden overflow-y-auto lg:overflow-y-hidden lg:block mt-0 border border-gray-400 lg:border-transparent bg-white shadow lg:shadow-none lg:bg-transparent z-20"
-          style="top: 5em"
-          id="menu-content"
-        >
-          <ul class="list-reset">
-            <li
-              class="py-2 md:my-0 hover:bg-purple-100 lg:hover:bg-transparent"
-            >
-              <a
-                href="#"
-                class="block pl-4 align-middle text-slate-50 no-underline hover:text-rose-400 border-l-4 border-transparent lg:border-rose-400 lg:hover:border-rose-400"
-                onclick="changeTeaching(0)"
-              >
-                <span class="pb-1 md:pb-0 text-sm text-rose-500 font-bold"
-                  >Book of Claus</span
-                >
-              </a>
-            </li>
-            <li
-              class="py-2 md:my-0 hover:bg-purple-100 lg:hover:bg-transparent"
-            >
-              <a
-                href="#"
-                class="block pl-4 align-middle text-slate-50 no-underline hover:text-rose-400 border-l-4 border-transparent lg:hover:border-gray-400"
-                onclick="changeTeaching(1)"
-              >
-                <span class="pb-1 md:pb-0 text-sm">Music</span>
-              </a>
-            </li>
-            <li
-              class="py-2 md:my-0 hover:bg-purple-100 lg:hover:bg-transparent"
-            >
-              <a
-                href="#"
-                class="block pl-4 align-middle text-slate-50 no-underline hover:text-rose-400 border-l-4 border-transparent lg:hover:border-gray-400"
-                onclick="changeTeaching(2)"
-              >
-                <span class="pb-1 md:pb-0 text-sm">Recipes</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div
-        class="w-full lg:w-4/5 p-8 mt-6 lg:mt-0 text-gray-900 leading-normal bg-slate-50 border border-gray-400 border-rounded mb-10"
-      >
-        <!--Title-->
-        <div class="font-sans">
-          <h1
-            id="teaching-title"
-            class="font-serif break-normal text-gray-900 pb-2 text-4xl text-center"
-          >
-            The Book of Claus
-          </h1>
-          <hr class="border-b border-gray-400 m-10" />
-        </div>
+    <div class="aurora" aria-hidden="true"></div>
 
-        <!-- Teaching 0 -->
-        <div class="teaching-content" id="teaching-0">
-          <p class="py-2">
+    <header class="site-header">
+      <a href="../index.html"
+        ><img
+          src="../images/logo_name.svg"
+          width="198"
+          height="18"
+          alt="Church of Santa Claus"
+      /></a>
+      <a class="header-link" href="tracker.html">Track Santa</a>
+    </header>
+
+    <main class="book-wrap stage" id="stage">
+      <div class="book-area" id="book-area"></div>
+      <p class="book-status" id="book-status">Lighting the lantern&hellip;</p>
+      <div class="book-controls">
+        <button type="button" id="book-prev" aria-label="Previous page">&lsaquo;</button>
+        <span id="book-page" aria-live="polite">The Book of Claus</span>
+        <button type="button" id="book-next" aria-label="Next page">&rsaquo;</button>
+      </div>
+
+      <article class="page" id="book-source">
+        <p class="kicker">The Teachings of the Church of Santa Claus</p>
+        <h1>The Book of Claus</h1>
+        <div class="ornament" aria-hidden="true"></div>
+
+        <div class="intro">
+          <p>
             You are not required to read the Book of Claus to be protected by
             the comfort of His love. These teachings are here for anyone who
             wants to know Him a little better, and to carry a bit of Christmas
             with them all year round.
           </p>
+        </div>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Blizzard
-          </h2>
-          <p class="py-2">
+        <nav class="contents" aria-label="Contents">
+          <p class="contents-title">Contents</p>
+          <ol>
+            <li><a href="#the-blizzard">The Blizzard</a></li>
+            <li><a href="#the-nimmerfolk">The Nimmerfolk</a></li>
+            <li><a href="#the-herders">The Herders</a></li>
+            <li><a href="#the-long-dark">The Long Dark</a></li>
+            <li><a href="#the-first-christmas-eve">The First Christmas Eve</a></li>
+            <li><a href="#the-first-christmas-morning">The First Christmas Morning</a></li>
+            <li><a href="#the-valley-of-tinkatoo">The Valley of Tinkatoo</a></li>
+            <li><a href="#his-many-names">His Many Names</a></li>
+            <li><a href="#lanterns-in-the-long-dark">Lanterns in the Long Dark</a></li>
+            <li><a href="#the-nice-and-the-naughty">The Nice and the Naughty</a></li>
+            <li><a href="#the-coal-mine">The Coal Mine</a></li>
+            <li><a href="#the-day-of-a-million-joys">The Day of a Million Joys</a></li>
+          </ol>
+        </nav>
+
+        <section class="chapter" id="the-blizzard">
+          <h2>The Blizzard</h2>
+          <p>
             Long ago, in the far north, there came a night when the worst storm
             anyone could remember swept across the snow. Through the howling
             white walked a young reindeer, carrying a small bundle gently in
             her teeth. Where she had found it, no one has ever learned.
           </p>
-          <p class="py-2">
+          <p>
             She walked all night, until she reached the edge of the Forest of
             Nimmerdee, where the trees grow so close together that no wind can
             follow. There she set the bundle down in the snow, lay down around
             it, and kept it warm until morning. Inside the bundle, wrapped in
             a small woolen blanket, was a sleeping baby.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Nimmerfolk
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-nimmerfolk">
+          <h2>The Nimmerfolk</h2>
+          <p>
             The Forest of Nimmerdee is not an ordinary forest. Deep inside it
             live the Nimmerfolk, a small and ancient people who almost never
             show themselves to mortals. That night they came out with their
@@ -223,11 +168,11 @@
             the baby sleeping against the reindeer, they did not wake him. They
             sat in a ring around him and kept watch until dawn.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Herders
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-herders">
+          <h2>The Herders</h2>
+          <p>
             In the morning, a Sámi family following their herd came looking for
             one of their youngest reindeer, born that spring and not yet named,
             who had strayed in the storm. They found her at the edge of the
@@ -235,7 +180,7 @@
             was a single word, the only clue to where he had come from:
             <em>Claus</em>.
           </p>
-          <p class="py-2">
+          <p>
             The family took him in and raised him as their own. Claus grew up
             in their lavvu and on the long migrations with the herd. He learned
             their songs, and how to read the snow and the sky. Above all, he
@@ -244,17 +189,17 @@
             give her a name, he called her Flurry, for the storm she had
             carried him through.
           </p>
-          <p class="py-2">
+          <p>
             The Nimmerfolk never forgot him either. When he wandered to the
             edge of the forest, they would come out to meet him, and they
             taught him what they knew best: how to carve, and stitch, and build
             small wonderful things.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Long Dark
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-long-dark">
+          <h2>The Long Dark</h2>
+          <p>
             Every winter in the far north, the sun goes down and does not come
             back up for weeks. In that long dark, Claus noticed that the
             children grew quiet and sad. So he began to make toys for them: a
@@ -262,50 +207,50 @@
             the ice. He left them where the children would find them, and he
             never said who they were from.
           </p>
-          <p class="py-2">
+          <p>
             Word spread. Soon children from camps and villages far away were
             hoping to find a gift in the darkest days of the year, and Claus
             could not bear to disappoint a single one of them.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The First Christmas Eve
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-first-christmas-eve">
+          <h2>The First Christmas Eve</h2>
+          <p>
             One year he had made more toys than any sledge could carry to more
             children than any team could reach. On Christmas Eve he loaded them
             anyway, and he harnessed Flurry at the front, with her children and
             grandchildren behind her. The Nimmerfolk came out of the forest to
             see him off.
           </p>
-          <p class="py-2">
+          <p>
             No one knows exactly what happened next. But as the team began to
             run, their hooves left the snow and did not come back down. That
             night Claus flew to every home he could find. Where the doors were
             frozen shut, he climbed down the chimney instead. And he was home
             before the sun.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Morning After
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-first-christmas-morning">
+          <h2>The First Christmas Morning</h2>
+          <p>
             From that night on, Claus never grew a single day older. No one
             knows why. Some of the faithful say it is because, on that first
             Christmas morning, the children of the world woke up and believed
             in Him, and He has lived on their belief ever since.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Valley of Tinkatoo
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-valley-of-tinkatoo">
+          <h2>The Valley of Tinkatoo</h2>
+          <p>
             Years became centuries. Towns grew into cities, roads crept north,
             and the quiet places of the world grew fewer. Claus needed a place
             where His work could go on in peace, so He went farther north than
             any map, to a hidden valley no traveler has ever found by accident.
           </p>
-          <p class="py-2">
+          <p>
             He did not go alone. A few of the Sámi families who had always been
             His kin chose to come with Him and bring their herds, and they keep
             His reindeer to this day. Most stayed on their own land, where the
@@ -317,11 +262,11 @@
             and the world calls the Nimmerfolk elves. The faithful know
             better.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            His Many Names
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="his-many-names">
+          <h2>His Many Names</h2>
+          <p>
             He has been known by many names. The oldest belongs to a real man:
             Nicholas of Myra, a 4th-century bishop in what is now Turkey,
             remembered for giving in secret. It is said he tossed bags of gold
@@ -333,77 +278,90 @@
             ear so He can hear every wish. The faithful say it is one of the
             doors to Tinkatoo.
           </p>
-          <p class="py-2">
+          <p>
             Saint Nicholas, Sinterklaas, Joulupukki, Father Christmas, Claus:
             every one of them is a way of remembering the same spirit of
             giving.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            Lanterns in the Long Dark
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="lanterns-in-the-long-dark">
+          <h2>Lanterns in the Long Dark</h2>
+          <p>
             The Nimmerfolk lit their lanterns to keep watch over Him on the
             darkest night. These are the lanterns He left for us.
           </p>
-          <ol class="list-decimal pl-6">
-            <li class="py-2">
+          <p>
+            A lantern is a small thing. It cannot light the whole sky, and it
+            was never meant to. It lights the few steps in front of you, and
+            the face of whoever is walking beside you. In the Long Dark, when
+            the sun does not rise for weeks, that is enough to find your way
+            home.
+          </p>
+          <p>
+            He carried the Nimmerfolk's light with Him out of the forest, and
+            every Christmas Eve since, He has carried it to every home on His
+            list. These lanterns are how we carry it the rest of the year.
+            Light one, and pass it on.
+          </p>
+          <ol class="lanterns">
+            <li>
               Make your list, then check it twice. Everyone deserves a second
               look.
             </li>
-            <li class="py-2">
+            <li>
               Give in secret. The best gifts are the ones no one can thank you
               for.
             </li>
-            <li class="py-2">Be kind when no one is watching. He always knows.</li>
-            <li class="py-2">
+            <li>Be kind when no one is watching. He always knows.</li>
+            <li>
               When you write to Him, ask for something for someone else, too.
             </li>
-            <li class="py-2">
+            <li>
               Be someone's Flurry. Carry them through the storm, even when you
               don't know where they came from.
             </li>
-            <li class="py-2">
+            <li>
               Make room by the fire for anyone who has no one.
             </li>
-            <li class="py-2">
+            <li>
               Wait for morning. The best things are worth not peeking at.
             </li>
-            <li class="py-2">
+            <li>
               Keep a little Christmas with you all year round.
             </li>
-            <li class="py-2">Believe, especially when it's dark.</li>
+            <li>Believe, especially when it's dark.</li>
           </ol>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Nice and the Naughty
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-nice-and-the-naughty">
+          <h2>The Nice and the Naughty</h2>
+          <p>
             Every soul is written on one of His two lists. The Nice List is not
             a reward for being perfect. It is a record of the times you chose
             kindness when it would have been easier not to.
           </p>
-          <p class="py-2">
+          <p>
             No one is written on the Naughty List forever. He checks His list
             twice precisely so that no one is judged by their worst day. There
             is always another year, and always another chance.
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Coal Mine
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-coal-mine">
+          <h2>The Coal Mine</h2>
+          <p>
             Many fear the lump of coal, but the Church teaches that coal is not
             a punishment. It is a mercy. Coal is what you give someone whose
             heart has grown cold, so that they have something to warm it with.
             To receive coal is to be told: <em>you are not forgotten, and it is
             not too late.</em>
           </p>
+        </section>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Day of a Million Joys
-          </h2>
-          <p class="py-2">
+        <section class="chapter" id="the-day-of-a-million-joys">
+          <h2>The Day of a Million Joys</h2>
+          <p>
             December 24th is our holiest day. As night falls around the world,
             He leaves His home in the far north and travels west with the
             darkness, visiting every home on His list before the sun can catch
@@ -411,129 +369,18 @@
             offering of cookies and milk, and go to bed early so that He may
             do His work.
           </p>
+        </section>
 
-          <blockquote
-            class="border-l-4 border-purple-500 italic my-8 pl-8 md:pl-12"
-          >
-            Give as He gives: quietly, gladly, and without keeping score.
-          </blockquote>
-        </div>
-        <!--/ Post Teaching 0-->
-        <!-- Teaching 1 -->
-        <div class="teaching-content hidden" id="teaching-1">
-          <p class="py-2">
-            Music is how the faithful have always kept Christmas. These are the
-            hymns of the season, songs that have been sung around fires and
-            pianos for generations.
-          </p>
-          <!-- TODO: embed the Church's Spotify playlist here -->
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            Hymns of the Season
-          </h2>
-          <ul class="list-disc pl-6">
-            <li class="py-2">
-              <strong>Jingle Bells</strong>: written in the 1850s, and the
-              sound of His sleigh ever since.
-            </li>
-            <li class="py-2">
-              <strong>Deck the Halls</strong>: a Welsh melody calling us to
-              make our homes ready.
-            </li>
-            <li class="py-2">
-              <strong>Up on the Housetop</strong>: one of the first songs
-              written about Him, from the 1860s.
-            </li>
-            <li class="py-2">
-              <strong>Jolly Old Saint Nicholas</strong>: a child's whispered
-              letter to Him, set to music.
-            </li>
-            <li class="py-2">
-              <strong>We Wish You a Merry Christmas</strong>: the song of
-              giving and good cheer.
-            </li>
-          </ul>
-          <blockquote
-            class="border-l-4 border-purple-500 italic my-8 pl-8 md:pl-12"
-          >
-            Sing loud for all to hear.
-          </blockquote>
-        </div>
-        <!--/ Post Teaching 1-->
-        <!-- Teaching 2 -->
-        <div class="teaching-content hidden" id="teaching-2">
-          <p class="py-2">
-            On the Day of a Million Joys, the faithful leave an offering for
-            Him and His reindeer. He has visited a lot of homes, so make it
-            count.
-          </p>
+        <blockquote class="closing">
+          Give as He gives: quietly, gladly, and without keeping score.
+        </blockquote>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            Santa's Chocolate Chip Cookies
-          </h2>
-          <p class="py-2">Makes about 4 dozen.</p>
-          <ul class="list-disc pl-6">
-            <li class="py-1">2 &frac14; cups all-purpose flour</li>
-            <li class="py-1">1 teaspoon baking soda</li>
-            <li class="py-1">1 teaspoon salt</li>
-            <li class="py-1">1 cup (2 sticks) butter, softened</li>
-            <li class="py-1">&frac34; cup granulated sugar</li>
-            <li class="py-1">&frac34; cup packed brown sugar</li>
-            <li class="py-1">1 teaspoon vanilla extract</li>
-            <li class="py-1">2 large eggs</li>
-            <li class="py-1">2 cups chocolate chips</li>
-          </ul>
-          <ol class="list-decimal pl-6 pt-4">
-            <li class="py-2">Preheat the oven to 375&deg;F (190&deg;C).</li>
-            <li class="py-2">
-              Whisk together the flour, baking soda, and salt in a small bowl.
-            </li>
-            <li class="py-2">
-              In a large bowl, beat the butter, both sugars, and vanilla until
-              creamy. Beat in the eggs one at a time.
-            </li>
-            <li class="py-2">
-              Gradually mix in the flour mixture, then stir in the chocolate
-              chips.
-            </li>
-            <li class="py-2">
-              Drop rounded tablespoons of dough onto ungreased baking sheets.
-            </li>
-            <li class="py-2">
-              Bake for 9 to 11 minutes, until golden brown. Let them cool on
-              the sheets for 2 minutes before moving them to a rack.
-            </li>
-          </ol>
+      </article>
+    </main>
 
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            The Milk
-          </h2>
-          <p class="py-2">
-            A tall glass of cold milk, poured just before bed. He has a long
-            night ahead, and it is a kindness to leave it where He can find it
-            next to the cookies.
-          </p>
-
-          <h2 class="font-serif text-2xl text-gray-900 pt-8 pb-3">
-            For the Reindeer
-          </h2>
-          <p class="py-2">
-            Leave a few carrots or apple slices on a plate by the door or out
-            on the porch. Real food only, please: glitter and craft
-            &ldquo;reindeer food&rdquo; can hurt the birds and animals who find
-            it before the reindeer do.
-          </p>
-
-          <blockquote
-            class="border-l-4 border-purple-500 italic my-8 pl-8 md:pl-12"
-          >
-            The best offering is the one made with your own hands.
-          </blockquote>
-        </div>
-        <!--/ Post Teaching 2-->
-      </div>
-    </div>
-    <!--/container-->
+    <footer class="site-footer">
+      <a href="../index.html">Back to the Church of Santa Claus</a>
+    </footer>
+    <script type="module" src="../js/book.js"></script>
   </body>
-
-  <script src="../js/teachings.js"></script>
 </html>

@@ -1,0 +1,526 @@
+/* ---------------------------------------
+ Teachings: a storybook read by lantern light
+----------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../fonts/EBGaramond.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../fonts/EBGaramond-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Serif Display';
+  src: url('../fonts/SerifDisplay-Bold.woff2') format('woff2'),
+    url('../fonts/SerifDisplay-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sans Serif';
+  src: url('../fonts/SansSerif-Medium.woff2') format('woff2'),
+    url('../fonts/SansSerif-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --night: #0b1d26;
+  --night-soft: #14303d;
+  --gold: #fbd784;
+  --cream: #f6ecd4;
+  --ink: #2e2318;
+  --ink-soft: #5c4a37;
+  --ember: #8a2a1d;
+  --rule: rgba(122, 86, 40, 0.4);
+  --lantern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Ccircle cx='12' cy='3.2' r='2.2' fill='none' stroke='%233a2a1a' stroke-width='1.4'/%3E%3Cpath d='M7 8.5h10l-2.2-3H9.2z' fill='%233a2a1a'/%3E%3Crect x='6' y='8.5' width='12' height='15.5' rx='2' fill='%23fbd784' stroke='%233a2a1a' stroke-width='1.6'/%3E%3Cpath d='M12 11.5c2.4 3.2 2.4 6.4 0 8.6-2.4-2.2-2.4-5.4 0-8.6z' fill='%23e0782f'/%3E%3Cpath d='M6.5 24h11l-1.6 3.2H8.1z' fill='%233a2a1a'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--night);
+  color: var(--cream);
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Northern lights and a few stars over the top of the page */
+.aurora {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 75vh;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+      ellipse 55% 45% at 18% 0%,
+      rgba(64, 224, 170, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 78% 4%,
+      rgba(130, 110, 255, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 70% 40% at 50% 0%,
+      rgba(40, 180, 200, 0.14),
+      transparent 70%
+    );
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+}
+.aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 28% 8%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 44% 30%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 63% 14%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 81% 26%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 92% 9%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 6% 48%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 95% 52%, rgba(255, 255, 255, 0.45), transparent);
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translateX(-3%) scaleY(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateX(3%) scaleY(1.1);
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------
+ HEADER AND FOOTER
+----------------------------------------- */
+.site-header,
+.book-wrap,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px 20px 8px;
+}
+
+.site-header img {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
+.site-header a.header-link,
+.site-footer a {
+  font-family: 'Sans Serif', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--gold);
+  text-decoration: none;
+}
+.site-header a.header-link:hover,
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 8px 20px 56px;
+}
+
+/* ---------------------------------------
+ THE PAGE
+----------------------------------------- */
+.book-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 16px 0;
+}
+
+
+.page {
+  position: relative;
+  z-index: 1;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.65;
+  padding: 64px 72px 56px;
+  border-radius: 4px;
+  background: radial-gradient(
+    ellipse at 50% 16%,
+    #fdf7e7 0%,
+    #f5e9cc 45%,
+    #e8d4a6 100%
+  );
+  box-shadow: 0 0 0 1px rgba(80, 55, 20, 0.3),
+    0 30px 60px -10px rgba(0, 0, 0, 0.65),
+    0 0 110px 12px rgba(251, 215, 132, 0.13);
+}
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.kicker {
+  font-family: 'Sans Serif', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
+.page h1 {
+  font-family: 'Serif Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.1;
+  text-align: center;
+  margin: 0;
+}
+
+.page h2 {
+  font-family: 'Serif Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.2;
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.page p {
+  margin: 0 0 16px;
+}
+
+.page em {
+  font-style: italic;
+}
+
+.page a {
+  color: var(--ember);
+}
+
+/* Ornament: a rule with a little lantern in the middle */
+.ornament {
+  height: 32px;
+  margin: 28px auto 32px;
+  max-width: 320px;
+  background: var(--lantern) center / 18px 24px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 22px) 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 22px) 1px no-repeat;
+}
+
+.intro {
+  font-size: 21px;
+  font-style: italic;
+  text-align: center;
+  color: var(--ink-soft);
+  max-width: 560px;
+  margin: 0 auto 8px;
+}
+
+/* ---------------------------------------
+ CONTENTS
+----------------------------------------- */
+.contents {
+  margin: 8px auto 12px;
+  max-width: 560px;
+}
+.contents-title {
+  font-family: 'Sans Serif', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-soft);
+  margin: 0 0 10px !important;
+}
+.contents ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+  column-gap: 40px;
+}
+.contents li {
+  break-inside: avoid;
+  padding: 3px 0;
+}
+.contents a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--rule);
+}
+.contents a:hover {
+  color: var(--ember);
+  border-bottom-color: var(--ember);
+}
+
+/* ---------------------------------------
+ CHAPTERS
+----------------------------------------- */
+.chapter {
+  scroll-margin-top: 24px;
+}
+
+.chapter::before {
+  content: '';
+  display: block;
+  height: 32px;
+  margin: 36px auto 32px;
+  max-width: 320px;
+  background: var(--lantern) center / 18px 24px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 22px) 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 22px) 1px no-repeat;
+}
+
+/* Drop cap at the start of every chapter */
+.chapter > h2 + p::first-letter {
+  font-family: 'Serif Display', Georgia, serif;
+  font-weight: 700;
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.82;
+  padding: 0.08em 0.1em 0 0;
+  color: var(--ember);
+  text-shadow: 0 0 18px rgba(251, 215, 132, 0.6);
+}
+
+/* ---------------------------------------
+ LANTERNS IN THE LONG DARK
+----------------------------------------- */
+.lanterns {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+.lanterns li {
+  position: relative;
+  padding: 0 0 0 34px;
+  margin-bottom: 0.8em;
+}
+.lanterns li::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0.55em;
+  width: 11px;
+  height: 11px;
+  background: var(--ember);
+  transform: rotate(45deg);
+}
+
+
+/* ---------------------------------------
+ CLOSING SAYING
+----------------------------------------- */
+.closing {
+  margin: 8px auto 0;
+  max-width: 520px;
+  text-align: center;
+  font-size: 23px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.closing::before {
+  content: '';
+  display: block;
+  height: 32px;
+  margin: 36px auto 24px;
+  max-width: 320px;
+  background: var(--lantern) center / 18px 24px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 22px) 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 22px) 1px no-repeat;
+}
+
+/* ---------------------------------------
+ SMALL SCREENS
+----------------------------------------- */
+@media screen and (max-width: 640px) {
+  .book-wrap,
+.stage {
+    padding-top: 28px;
+  }
+  .page {
+    font-size: 18.5px;
+    padding: 44px 26px 40px;
+  }
+  .page::before {
+    inset: 8px;
+  }
+  .page h1 {
+    font-size: 36px;
+  }
+  .page h2 {
+    font-size: 25px;
+  }
+  .intro {
+    font-size: 19px;
+  }
+  .contents ol {
+    columns: 1;
+  }
+  .closing {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------
+ THE 3D BOOK
+ (only once JavaScript has taken over; until then, and without WebGL,
+ the page above is what people read)
+----------------------------------------- */
+.book-area,
+.book-status,
+.book-controls {
+  display: none;
+}
+
+.js-book body {
+  overflow: hidden;
+  background: #020203;
+}
+
+.js-book .aurora,
+.js-book .site-footer {
+  display: none;
+}
+
+.js-book .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  max-width: none;
+  z-index: 3;
+  padding: 20px 24px;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+.js-book .site-header:hover,
+.js-book .site-header:focus-within {
+  opacity: 1;
+}
+
+.js-book .book-area {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+.js-book .book-area canvas {
+  display: block;
+  cursor: grab;
+}
+.js-book .book-area canvas:active {
+  cursor: grabbing;
+}
+
+/* The real text stays for screen readers and search engines */
+.js-book #book-source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.js-book .book-status {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  font-size: 22px;
+  color: rgba(251, 215, 132, 0.7);
+}
+.js-book .book-status[hidden] {
+  display: none;
+}
+
+.js-book .book-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.book-ready .book-controls {
+  opacity: 0.7;
+}
+.book-ready .book-controls:hover,
+.book-ready .book-controls:focus-within {
+  opacity: 1;
+}
+.book-controls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 215, 132, 0.4);
+  background: rgba(20, 14, 8, 0.6);
+  color: var(--gold);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.book-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.book-controls span {
+  min-width: 150px;
+  text-align: center;
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(246, 236, 212, 0.75);
+}
