@@ -29,15 +29,13 @@ var map = L.map("map", {
   minZoom: 2,
   detectRetina: true,
 }).setView([70.1170759479725, 26.30972185655632], 3);
-document.getElementsByClassName("leaflet-control-attribution")[0].remove();
 var el = document.getElementById("infoPanel");
 
 L.tileLayer(
-  // 'https://api.mapbox.com/styles/v1/evanvin/cl59rnki2000014s1jy5svp8t/tiles/256/{z}/{x}/{y}@2x?access_token=pk.eyJ1IjoiZXZhbnZpbiIsImEiOiJjam81dGg1MGwwZHdkM3ZwYWh5NHJmdWZ3In0.P3Gr9yuJvVVfy0ZvRHsWzA',
-  "http://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+  "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
   {
     maxZoom: 19,
-    attribution: "Santa Claus Tracker",
+    attribution: "© OpenStreetMap contributors",
   }
 ).addTo(map);
 
@@ -75,7 +73,7 @@ var sleighIcon = L.icon({
 
 function getCurrentTimeInSecs() {
   let santaLiftOff = new Date(Date.UTC(1992, 11, 24, 21, 0, 0));
-  let santaNextDayBuffer = new Date(Date.UTC(1992, 11, 25, 22, 0, 1));
+  let santaNextDayBuffer = new Date(Date.UTC(1992, 11, 26, 22, 0, 1));
 
   // Get todays date
   let now = new Date();
@@ -85,7 +83,7 @@ function getCurrentTimeInSecs() {
   santaLiftOff.setFullYear(currentYear);
 
   // Set santaNextDayBuffer year
-  santaNextDayBuffer.setFullYear(currentYear + 1);
+  santaNextDayBuffer.setFullYear(currentYear);
 
   if (now > santaLiftOff) {
     // Santa has started his night
@@ -113,7 +111,7 @@ function startup() {
     const values = [
       "Ho Ho Ho! Santa hasn't left yet...",
       "",
-      "Come back around 8PM UTC time on the 24th!",
+      "Come back around 9PM UTC time on the 24th!",
     ];
 
     board.setValue(values);

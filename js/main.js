@@ -31,14 +31,14 @@ function CountdownTime() {
   const currentYear = now.getFullYear();
 
   // Dec 24, 21:00:00 for the current year
-  const santaLiftOff = new Date(currentYear, 11, 24, 21, 0, 0); // Month is 0-based, so 11 = December
+  const santaLiftOff = new Date(Date.UTC(currentYear, 11, 24, 21, 0, 0)); // Month is 0-based, so 11 = December
 
   // Dec 26, 00:00:00 for the current year
-  const cutoffDate = new Date(currentYear, 11, 26, 0, 0, 0);
+  const cutoffDate = new Date(Date.UTC(currentYear, 11, 26, 0, 0, 0));
 
   // If the current date is after the cutoff, return Dec 24, 21:00:00 of the next year
   if (now > cutoffDate) {
-    return new Date(currentYear + 1, 11, 24, 21, 0, 0);
+    return new Date(Date.UTC(currentYear + 1, 11, 24, 21, 0, 0));
   }
 
   // Otherwise, return Dec 24, 21:00:00 of the current year
