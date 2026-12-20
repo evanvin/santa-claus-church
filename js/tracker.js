@@ -108,11 +108,18 @@ function startup() {
   let seconds = getCurrentTimeInSecs();
 
   if (seconds < 0) {
-    // Santa hasn't left yet
+    // Santa hasn't left yet: tell them when, in their own time. Lift-off is
+    // 21:00 UTC on the 24th; after this year's flight, it's next year's.
+    const now = new Date();
+    let year = now.getUTCFullYear();
+    if (now > new Date(Date.UTC(year, 11, 24, 21, 0, 0))) year += 1;
+    const liftOff = new Date(Date.UTC(year, 11, 24, 21, 0, 0));
+    const time = liftOff.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    const day = liftOff.getDate();
     const values = [
       "Ho Ho Ho! Santa hasn't left yet...",
       "",
-      "Come back around 9PM UTC time on the 24th!",
+      `Come back at ${time} your time on the ${day}th!`,
     ];
 
     board.setValue(values);

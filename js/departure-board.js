@@ -112,7 +112,7 @@ DepartureBoard.prototype.setMobileValue = function (
     // time
     document.querySelector(
       "#mobile-info-board > div.mobile-trip-details > div.time > div.key"
-    ).textContent = isFlying ? "Arrival Time (UTC):" : "Departure Time (UTC):";
+    ).textContent = isFlying ? "Arrival Time:" : "Departure Time:";
 
     document.querySelector(
       "#mobile-info-board > div.mobile-trip-details > div.time > div.value"
