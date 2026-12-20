@@ -1,7 +1,7 @@
 // Light snow falling over the illustrated Valley of Tinkatoo
 (function () {
   const holder = document.getElementById('tinkatoo-art');
-  if (!holder || document.documentElement.dataset.hero !== 'art') return;
+  if (!holder) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = document.createElement('canvas');
   holder.appendChild(canvas);

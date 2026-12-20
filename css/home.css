@@ -1,6 +1,6 @@
 /* ---------------------------------------
  Church of Santa Claus: home page
- The same lantern-lit world as the Book of Claus
+ A walk through the Valley of Tinkatoo at night
 ----------------------------------------- */
 
 @font-face {
@@ -31,20 +31,32 @@
   font-style: normal;
   font-display: swap;
 }
+/* A Clarendon-style slab, the lettering of Victorian railway and factory signs */
+@font-face {
+  font-family: 'Ultra';
+  src: url('../fonts/Ultra.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  --night: #0b0806;
-  --wood: #1a110b;
+  --night: #0f1529;
   --cream: #f3e7cf;
-  --muted: rgba(243, 231, 207, 0.7);
+  --muted: rgba(243, 231, 207, 0.74);
   --gold: #e2b65e;
   --gold-bright: #f3d58a;
-  --gold-deep: #a87a2a;
-  --rule: rgba(226, 182, 94, 0.35);
+  --enamel: #1e3b2e;
+  --paper: #efe3c6;
+  --ink: #2a2018;
+  --ink-soft: #5a4836;
+  --signal-red: #a8291c;
   --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
   --display: 'Serif Display', Georgia, serif;
+  --slab: 'Ultra', 'Rockwell', Georgia, serif;
   --sans: 'Sans Serif', Arial, sans-serif;
-  --lantern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Ccircle cx='12' cy='3.2' r='2.2' fill='none' stroke='%23c9973f' stroke-width='1.4'/%3E%3Cpath d='M7 8.5h10l-2.2-3H9.2z' fill='%23c9973f'/%3E%3Crect x='6' y='8.5' width='12' height='15.5' rx='2' fill='%23f3d58a' stroke='%23c9973f' stroke-width='1.6'/%3E%3Cpath d='M12 11.5c2.4 3.2 2.4 6.4 0 8.6-2.4-2.2-2.4-5.4 0-8.6z' fill='%23e0782f'/%3E%3Cpath d='M6.5 24h11l-1.6 3.2H8.1z' fill='%23c9973f'/%3E%3C/svg%3E");
+  /* One tile of brick, two courses high, staggered */
+  --brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Crect width='96' height='48' fill='%23261009'/%3E%3Crect x='1' y='1' width='46' height='22' fill='%235c2418'/%3E%3Crect x='49' y='1' width='46' height='22' fill='%23531f15'/%3E%3Crect x='-23' y='25' width='46' height='22' fill='%2357231a'/%3E%3Crect x='25' y='25' width='46' height='22' fill='%23612719'/%3E%3Crect x='73' y='25' width='46' height='22' fill='%23562116'/%3E%3C/svg%3E");
 }
 
 * {
@@ -76,29 +88,16 @@ a {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--display);
   font-weight: 700;
   line-height: 1.08;
-  margin: 0 0 20px;
-}
-
-h2 {
-  font-size: clamp(32px, 4vw, 50px);
-}
-
-p {
   margin: 0 0 18px;
 }
 
-.kicker {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin: 0 0 14px;
+p {
+  margin: 0 0 16px;
 }
 
 .visually-hidden {
@@ -113,7 +112,39 @@ p {
 }
 
 /* ---------------------------------------
- BUTTONS AND LINKS
+ ENAMEL PLATES
+ Dark green enamel, a gold border, a rivet in each corner
+----------------------------------------- */
+.plate {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 0.45em 1.1em 0.4em;
+  font-family: var(--slab);
+  font-weight: 400;
+  font-size: clamp(20px, 2.4vw, 30px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ecc96f;
+  background: radial-gradient(circle at 9px 9px, #c9a04c 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #c9a04c 2.5px, transparent 3px),
+    radial-gradient(circle at 9px calc(100% - 9px), #c9a04c 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #c9a04c 2.5px, transparent 3px),
+    linear-gradient(180deg, #24473a, var(--enamel));
+  border: 3px solid #c9a04c;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px var(--enamel), inset 0 0 0 4px rgba(216, 176, 98, 0.55), 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+.plate-small {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  padding: 0.6em 1.2em 0.55em;
+  background: linear-gradient(180deg, #24473a, var(--enamel));
+  border-width: 2px;
+}
+
+/* ---------------------------------------
+ BUTTONS
 ----------------------------------------- */
 .button {
   display: inline-block;
@@ -132,41 +163,15 @@ p {
 .button-gold {
   color: #1d1208;
   background: linear-gradient(180deg, var(--gold-bright), #c9973f);
-  box-shadow: 0 6px 24px rgba(226, 160, 70, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-.button-gold:hover {
-  box-shadow: 0 8px 32px rgba(226, 160, 70, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .button-ghost {
-  color: var(--gold-bright);
-  border: 1px solid rgba(226, 182, 94, 0.6);
-  background: rgba(11, 8, 6, 0.35);
+  color: var(--cream);
+  border: 1px solid rgba(243, 231, 207, 0.6);
+  background: rgba(15, 21, 41, 0.45);
 }
 .button-ghost:hover {
-  background: rgba(226, 182, 94, 0.12);
-}
-
-.text-link {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 2px;
-}
-.text-link:hover {
-  border-bottom-color: var(--gold);
-}
-
-/* A rule with a little lantern in the middle, as in the Book */
-.ornament {
-  height: 32px;
-  max-width: 360px;
-  margin: 0 auto;
-  background: var(--lantern) center / 18px 24px no-repeat,
-    linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 24px) 1px no-repeat,
-    linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 24px) 1px no-repeat;
+  background: rgba(243, 231, 207, 0.12);
 }
 
 /* ---------------------------------------
@@ -200,7 +205,7 @@ p {
   font-size: 15px;
   color: var(--cream);
   text-decoration: none;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 .nav a:hover {
   opacity: 1;
@@ -208,18 +213,18 @@ p {
 }
 .nav .nav-track {
   color: var(--gold-bright);
-  border: 1px solid rgba(226, 182, 94, 0.55);
+  border: 1px solid rgba(226, 182, 94, 0.6);
   border-radius: 4px;
   padding: 8px 14px;
+  background: rgba(15, 21, 41, 0.45);
   opacity: 1;
 }
 
 /* ---------------------------------------
- HERO
+ HERO: the illustrated Valley of Tinkatoo
 ----------------------------------------- */
 .hero {
   position: relative;
-  min-height: min(100svh, 1000px);
   min-height: min(100vh, 1000px);
   display: flex;
   align-items: center;
@@ -230,31 +235,9 @@ p {
     min-height: min(100svh, 1000px);
   }
 }
-.hero-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 65% 50%;
-}
-/* The illustrated Valley of Tinkatoo, with snow falling over it */
 .hero-art {
-  display: none;
   position: absolute;
   inset: 0;
-}
-[data-hero='art'] .hero-art {
-  display: block;
-}
-[data-hero='art'] .hero-scene,
-[data-hero='art'] .hero-image {
-  display: none;
-}
-/* The illustration is brighter than the 3D night, so shade more behind the words */
-[data-hero='art'] .hero::after {
-  background: linear-gradient(90deg, rgba(11, 8, 6, 0.9) 0%, rgba(11, 8, 6, 0.72) 30%, rgba(11, 8, 6, 0) 52%),
-    linear-gradient(0deg, var(--night) 0%, rgba(11, 8, 6, 0) 22%);
 }
 .hero-art img,
 .hero-art canvas {
@@ -267,28 +250,12 @@ p {
   object-fit: cover;
   object-position: 60% 50%;
 }
-
-/* The 3D Valley of Tinkatoo fades in over the still once it's ready */
-.hero-scene {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.4s ease;
-}
-.hero-scene.ready {
-  opacity: 1;
-}
-.hero-scene canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(11, 8, 6, 0.82) 0%, rgba(11, 8, 6, 0.5) 34%, rgba(11, 8, 6, 0) 58%),
-    linear-gradient(0deg, var(--night) 0%, rgba(11, 8, 6, 0) 22%);
+  background: linear-gradient(90deg, rgba(15, 21, 41, 0.9) 0%, rgba(15, 21, 41, 0.72) 30%, rgba(15, 21, 41, 0) 52%),
+    linear-gradient(0deg, var(--night) 0%, rgba(15, 21, 41, 0) 20%);
 }
 .hero-content {
   position: relative;
@@ -313,44 +280,178 @@ p {
 }
 
 /* ---------------------------------------
- COUNTDOWN: a golden split-flap board
+ THE WALL
+ Brick, lit from above by the gas lamps along the street
 ----------------------------------------- */
-.countdown {
+.wall {
+  position: relative;
+  padding: clamp(50px, 7vw, 90px) 20px clamp(60px, 8vw, 100px);
+  background: radial-gradient(ellipse 50% 320px at 20% 0, rgba(255, 176, 90, 0.2), transparent 75%),
+    radial-gradient(ellipse 50% 320px at 80% 900px, rgba(255, 176, 90, 0.16), transparent 75%),
+    radial-gradient(ellipse 50% 320px at 25% 1900px, rgba(255, 176, 90, 0.16), transparent 75%),
+    radial-gradient(ellipse 50% 320px at 75% 2900px, rgba(255, 176, 90, 0.16), transparent 75%),
+    radial-gradient(ellipse 50% 320px at 30% 3900px, rgba(255, 176, 90, 0.16), transparent 75%),
+    linear-gradient(rgba(12, 14, 30, 0.5), rgba(12, 14, 30, 0.5)), var(--brick);
+  background-size: auto, auto, auto, auto, auto, auto, 96px 48px;
+}
+.wall::before {
+  /* The street's shadow where it meets the wall */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  background: linear-gradient(180deg, var(--night), rgba(15, 21, 41, 0));
+}
+.wall > section {
+  max-width: 1100px;
+  margin: 0 auto clamp(70px, 9vw, 120px);
+}
+.wall > section:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------
+ PAPER
+ Notices, posters, and letters pinned up with brass tacks
+----------------------------------------- */
+.pinned {
+  display: flex;
+  justify-content: center;
+}
+.paper {
+  position: relative;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 30%, #f6ecd4 0%, var(--paper) 55%, #ddcba3 100%);
+  padding: clamp(36px, 5vw, 56px) clamp(26px, 5vw, 60px);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.4) inset, 0 22px 45px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.paper::before,
+.paper::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f6dd94, #9b7428 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+.paper::before {
+  left: 16px;
+}
+.paper::after {
+  right: 16px;
+}
+.paper h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+}
+.paper p {
+  color: var(--ink-soft);
+}
+.paper a {
+  color: var(--signal-red);
+}
+
+.notice {
+  max-width: 680px;
+  transform: rotate(-0.6deg);
   text-align: center;
-  padding: clamp(70px, 10vw, 120px) 20px clamp(60px, 8vw, 100px);
+}
+.notice-head {
+  font-family: var(--slab);
+  font-size: clamp(34px, 5vw, 54px);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--signal-red) !important;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 3px double rgba(42, 32, 24, 0.45);
+}
+.notice p {
+  font-size: 21px;
+}
+.notice-saying {
+  margin-top: 26px;
+  font-style: italic;
+  font-size: 23px !important;
+  color: var(--ink) !important;
+}
+.notice-sign {
+  font-family: var(--sans);
+  font-size: 13px !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------
+ COUNTDOWN: the station departure board
+----------------------------------------- */
+.station {
+  display: flex;
+  justify-content: center;
 }
 .board {
-  --flap-w: clamp(38px, 6.2vw, 78px);
-  display: inline-flex;
+  --flap-w: clamp(36px, 5.6vw, 70px);
+  width: 100%;
+  max-width: 900px;
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #16171b, #0b0c0f);
+  border: 3px solid #8f6a2a;
+  box-shadow: inset 0 0 0 4px #121316, inset 0 0 0 5px rgba(201, 151, 63, 0.35), 0 26px 60px rgba(0, 0, 0, 0.6);
+}
+.board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.board-head .plate {
+  margin: 0;
+}
+.board-clock {
+  font-family: var(--slab);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: #f2c25b;
+}
+.board-table {
+  font-family: var(--slab);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top: 1px solid rgba(243, 231, 207, 0.15);
+}
+.board-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 1.4fr 0.9fr;
+  gap: 12px;
+  padding: 12px 4px;
+  font-size: clamp(14px, 1.7vw, 19px);
+  color: #f3ead3;
+  border-bottom: 1px solid rgba(243, 231, 207, 0.15);
+}
+.board-cols {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(243, 231, 207, 0.5);
+}
+.board-status {
+  color: #8fe08a;
+}
+.board-status.departed {
+  color: #f2c25b;
+}
+.board-time {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: clamp(14px, 3vw, 36px);
-  padding: clamp(18px, 3vw, 32px) clamp(18px, 3.5vw, 40px) clamp(14px, 2.4vw, 24px);
-  margin: 14px 0 26px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #1f150c, #120c07);
-  border: 1px solid rgba(201, 151, 63, 0.6);
-  box-shadow: inset 0 0 0 6px #150e08, inset 0 0 0 7px rgba(201, 151, 63, 0.3), 0 30px 70px rgba(0, 0, 0, 0.55),
-    0 0 90px rgba(226, 160, 70, 0.08);
-  position: relative;
-}
-/* Brass screws in the corners */
-.board::before,
-.board::after {
-  content: '';
-  position: absolute;
-  top: 12px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold-deep));
-  box-shadow: 0 calc(100% + 0px) 0 0 transparent;
-}
-.board::before {
-  left: 12px;
-}
-.board::after {
-  right: 12px;
+  margin: clamp(22px, 3vw, 32px) 0 10px;
 }
 .board-unit {
   display: flex;
@@ -360,24 +461,31 @@ p {
 }
 .flaps {
   display: flex;
-  gap: 6px;
+  gap: 5px;
 }
 .board-label {
   font-family: var(--sans);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(226, 182, 94, 0.75);
+  color: rgba(243, 231, 207, 0.55);
+}
+.board-caption {
+  text-align: center;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--muted);
+  margin: 14px 0 0;
 }
 
+/* Split-flap digits */
 .flap {
   position: relative;
   width: var(--flap-w);
   height: calc(var(--flap-w) * 1.38);
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: calc(var(--flap-w) * 1.02);
+  font-family: var(--slab);
+  font-size: calc(var(--flap-w) * 0.95);
   line-height: 1;
   perspective: calc(var(--flap-w) * 5);
 }
@@ -387,9 +495,8 @@ p {
   right: 0;
   height: 50%;
   overflow: hidden;
-  color: var(--gold-bright);
-  text-shadow: 0 0 14px rgba(240, 190, 90, 0.35);
-  border: 1px solid rgba(201, 151, 63, 0.4);
+  color: #f6edd6;
+  border: 1px solid #2a2b31;
   backface-visibility: hidden;
 }
 .flap .half span {
@@ -404,8 +511,8 @@ p {
 .flap .top {
   top: 0;
   border-bottom: 0;
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(180deg, #2d2014, #21170e);
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #2c2e35, #222329);
 }
 .flap .top span {
   top: 0;
@@ -413,13 +520,13 @@ p {
 .flap .bottom {
   bottom: 0;
   border-top: 0;
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(180deg, #1c130b, #150e08);
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #1c1d22, #16171b);
 }
 .flap .bottom span {
   bottom: 0;
 }
-/* The hinge across the middle, with a brass pin at each end */
+/* The hinge across the middle, with a pin at each end */
 .flap::after {
   content: '';
   position: absolute;
@@ -428,7 +535,7 @@ p {
   top: 50%;
   height: 2px;
   transform: translateY(-1px);
-  background: #050302;
+  background: #050506;
   z-index: 4;
 }
 .flap::before {
@@ -439,11 +546,10 @@ p {
   top: 50%;
   height: 4px;
   transform: translateY(-2px);
-  background: radial-gradient(circle at 2px 2px, var(--gold) 1.6px, transparent 2px) left / 4px 4px no-repeat,
-    radial-gradient(circle at 2px 2px, var(--gold) 1.6px, transparent 2px) right / 4px 4px no-repeat;
+  background: radial-gradient(circle at 2px 2px, #9aa0ab 1.6px, transparent 2px) left / 4px 4px no-repeat,
+    radial-gradient(circle at 2px 2px, #9aa0ab 1.6px, transparent 2px) right / 4px 4px no-repeat;
   z-index: 5;
 }
-/* The falling flap: the old top folds down, then the new bottom swings into place */
 .flap .fold-top {
   z-index: 3;
   transform-origin: bottom;
@@ -466,210 +572,327 @@ p {
   }
 }
 
-.countdown-text {
-  font-size: 23px;
-  font-style: italic;
-  color: var(--muted);
-  max-width: 600px;
-  margin: 0 auto 8px;
-}
-.countdown-text a {
-  font-style: normal;
-}
-.countdown-note {
-  font-family: var(--sans);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: rgba(243, 231, 207, 0.45);
-}
-
 /* ---------------------------------------
- SECTIONS
+ THE READING ROOM
 ----------------------------------------- */
-.section {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: clamp(60px, 9vw, 110px) 24px;
-}
-.section p {
-  color: var(--muted);
-}
-
-.split {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(32px, 6vw, 80px);
-  align-items: center;
-}
-
-/* A saying set like a lantern-lit plaque */
-.saying {
-  margin: 0;
-  padding: 44px 40px;
+.reading {
   text-align: center;
-  font-size: clamp(26px, 2.6vw, 32px);
-  font-style: italic;
-  line-height: 1.4;
-  color: #f0d9a6;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(226, 160, 70, 0.16), rgba(226, 160, 70, 0) 70%), var(--wood);
 }
-.saying::before {
-  content: '';
-  display: block;
-  width: 22px;
-  height: 30px;
-  margin: 0 auto 18px;
-  background: var(--lantern) center / contain no-repeat;
-}
-
-.book {
+.reading-body {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(32px, 5vw, 70px);
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(24px, 4vw, 48px);
   align-items: center;
-  max-width: 1240px;
+  text-align: left;
 }
-.book-image {
-  border-radius: 8px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+.reading-image {
+  border: 10px solid #3b2516;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px #c9a04c, 0 22px 50px rgba(0, 0, 0, 0.6);
+}
+.reading-card {
+  transform: rotate(0.8deg);
+}
+.reading-card h3 {
+  font-size: 30px;
 }
 .excerpt {
   font-style: italic;
-  font-size: 22px;
-  color: var(--cream) !important;
+  color: var(--ink) !important;
 }
 .excerpt::first-letter {
   font-family: var(--display);
   font-style: normal;
   float: left;
-  font-size: 3.4em;
+  font-size: 3.3em;
   line-height: 0.82;
   padding: 0.06em 0.1em 0 0;
-  color: #c5442e;
+  color: var(--signal-red);
 }
-
-/* ---------------------------------------
- NUMBERS
------------------------------------------ */
-.numbers {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 10px 24px clamp(60px, 8vw, 100px);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-}
-.number {
-  padding: 26px 12px;
-  text-align: center;
-  border-top: 1px solid rgba(226, 182, 94, 0.18);
-}
-.number strong {
-  display: block;
-  font-family: var(--display);
-  font-size: clamp(30px, 3.2vw, 42px);
-  line-height: 1.1;
-  background: linear-gradient(180deg, var(--gold-bright), #c9973f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.number span {
-  display: block;
-  margin-top: 8px;
+.paper-link {
   font-family: var(--sans);
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(243, 231, 207, 0.55);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
 }
 
 /* ---------------------------------------
- OUR WORK
+ THE PRODUCTION REPORT
 ----------------------------------------- */
+.ledger {
+  width: 100%;
+  max-width: 640px;
+  transform: rotate(0.5deg);
+  background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(70, 100, 150, 0.18) 39px 40px),
+    radial-gradient(ellipse at 50% 30%, #f6ecd4 0%, var(--paper) 55%, #ddcba3 100%);
+}
+.ledger-top,
+.poster-top {
+  font-family: var(--sans);
+  font-size: 13px !important;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.ledger h2 {
+  text-align: center;
+  margin-bottom: 4px;
+}
+.ledger-sub {
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 26px;
+}
+.ledger dl {
+  margin: 0;
+}
+.ledger dl div {
+  display: flex;
+  align-items: baseline;
+  padding: 7px 0;
+}
+.ledger dt {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  font-size: 20px;
+}
+/* Dotted leaders from each line to its figure */
+.ledger dt::after {
+  content: '';
+  flex: 1;
+  margin: 0 10px;
+  border-bottom: 2px dotted rgba(42, 32, 24, 0.4);
+  transform: translateY(-5px);
+}
+.ledger dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--ink);
+}
+.stamp {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  margin: 0;
+  padding: 4px 14px;
+  font-family: var(--slab);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(168, 41, 28, 0.72) !important;
+  border: 3px solid rgba(168, 41, 28, 0.6);
+  border-radius: 6px;
+  transform: rotate(-12deg);
+}
+
+/* ---------------------------------------
+ HELP WANTED
+----------------------------------------- */
+.poster {
+  width: 100%;
+  max-width: 600px;
+  transform: rotate(-0.9deg);
+  text-align: center;
+  border: 2px solid rgba(42, 32, 24, 0.25);
+  outline: 1px solid rgba(42, 32, 24, 0.25);
+  outline-offset: -12px;
+}
+.poster h2 {
+  font-family: var(--slab);
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 72px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--signal-red);
+  margin-bottom: 18px;
+}
 .workshops {
   list-style: none;
-  margin: 0;
-  padding: 34px 38px;
-  border-left: 1px solid var(--rule);
+  margin: 24px auto;
+  padding: 0;
+  max-width: 420px;
 }
 .workshops li {
-  position: relative;
-  padding: 10px 0 10px 32px;
-  font-size: 23px;
+  padding: 9px 0;
+  font-family: var(--display);
+  font-size: 22px;
+  border-bottom: 1px solid rgba(42, 32, 24, 0.2);
 }
-.workshops li::before {
+.workshops li:last-child {
+  border-bottom: 0;
+}
+.poster-foot {
+  font-style: italic;
+  margin: 0;
+}
+
+/* ---------------------------------------
+ THE DISPATCH YARD
+----------------------------------------- */
+.yard {
+  text-align: center;
+  max-width: 760px !important;
+}
+.yard p {
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+/* An old card railway ticket, with a punched hole and perforated ends */
+.ticket {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 46px 16px;
+  text-decoration: none;
+  color: #6e1a12;
+  background: linear-gradient(180deg, #f1dfa9, #e2c983);
+  border-radius: 6px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  border-left: 3px dashed rgba(110, 26, 18, 0.35);
+  border-right: 3px dashed rgba(110, 26, 18, 0.35);
+  transform: rotate(-1.5deg);
+  transition: transform 0.2s ease;
+}
+.ticket::after {
   content: '';
   position: absolute;
-  left: 4px;
-  top: 1.05em;
-  width: 10px;
-  height: 10px;
-  background: var(--gold);
-  transform: rotate(45deg);
+  top: 50%;
+  right: 16px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #241310;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.ticket:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+.ticket-top,
+.ticket-sub {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.ticket-main {
+  font-family: var(--slab);
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* ---------------------------------------
- TRACK SANTA
+ LETTERS FROM TINKATOO
 ----------------------------------------- */
-.track {
-  text-align: center;
-  max-width: 780px;
+.letters {
+  display: flex;
+  justify-content: center;
 }
-.track p {
-  margin-bottom: 30px;
+.envelope {
+  width: 100%;
+  max-width: 680px;
+  transform: rotate(0.6deg);
+  /* Red and blue diagonal edging, like an old posted envelope */
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, #a8291c 0 14px, #f6ecd4 14px 22px, #284d8a 22px 36px, #f6ecd4 36px 44px) 10;
 }
-
-/* ---------------------------------------
- NEWSLETTER
------------------------------------------ */
-.newsletter {
-  max-width: 760px;
-  margin: 0 auto clamp(60px, 8vw, 100px);
-  padding: 56px 32px 44px;
-  text-align: center;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(226, 160, 70, 0.12), rgba(226, 160, 70, 0) 65%), var(--wood);
+.envelope::before,
+.envelope::after {
+  display: none;
 }
-.newsletter p {
-  color: var(--muted);
+.postage {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 140px;
+  height: 90px;
+}
+.stamp-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 64px;
+  height: 78px;
+  background: radial-gradient(circle at 50% 22%, #ffd26a 5px, transparent 6px),
+    linear-gradient(162deg, transparent 49%, #2f7a45 50%) 0 14px / 50% 46px no-repeat,
+    linear-gradient(198deg, transparent 49%, #2f7a45 50%) 100% 14px / 50% 46px no-repeat,
+    linear-gradient(#5a3a1c, #5a3a1c) 50% 62px / 8px 8px no-repeat,
+    #a8291c;
+  border: 4px dotted #f6ecd4;
+  outline: 1px solid rgba(42, 32, 24, 0.3);
+}
+.postmark {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(42, 32, 24, 0.55);
+  border: 2px solid rgba(42, 32, 24, 0.4);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+.envelope h2 {
+  max-width: 70%;
 }
 .subscribe {
   display: flex;
-  gap: 10px;
-  max-width: 480px;
-  margin: 26px auto 0;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 14px;
+  margin-top: 26px;
+}
+.subscribe label {
+  flex-basis: 100%;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 .subscribe input {
   flex: 1;
   min-width: 0;
   font-family: var(--serif);
-  font-size: 19px;
-  color: var(--cream);
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(226, 182, 94, 0.45);
-  border-radius: 4px;
-  padding: 12px 16px;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgba(42, 32, 24, 0.45);
+  padding: 6px 2px;
 }
 .subscribe input::placeholder {
-  color: rgba(243, 231, 207, 0.45);
+  color: rgba(42, 32, 24, 0.35);
 }
 .subscribe input:focus {
-  outline: 2px solid var(--gold);
-  outline-offset: 1px;
+  outline: none;
+  border-bottom-color: var(--signal-red);
 }
 .subscribe button {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 15px;
-  color: #1d1208;
-  background: linear-gradient(180deg, var(--gold-bright), #c9973f);
+  font-family: var(--slab);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6ecd4;
+  background: var(--signal-red);
   border: 0;
   border-radius: 4px;
-  padding: 0 22px;
+  padding: 12px 20px 10px;
   cursor: pointer;
 }
 .subscribe button:disabled {
@@ -686,7 +909,8 @@ p {
  FOOTER
 ----------------------------------------- */
 .site-footer {
-  border-top: 1px solid rgba(226, 182, 94, 0.18);
+  background: #0b1020;
+  border-top: 3px solid #8f6a2a;
   padding: 44px clamp(20px, 5vw, 64px) 40px;
   display: flex;
   flex-wrap: wrap;
@@ -730,20 +954,11 @@ p {
 }
 
 /* ---------------------------------------
- SMALL SCREENS
+ SMALLER SCREENS
 ----------------------------------------- */
 @media (max-width: 900px) {
-  .split,
-  .book {
+  .reading-body {
     grid-template-columns: 1fr;
-  }
-  .numbers {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .workshops {
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-    padding: 24px 0 0;
   }
 }
 
@@ -760,36 +975,25 @@ p {
   .nav a:not(.nav-track) {
     display: none;
   }
-  /* On a phone the book sits above the words, instead of behind them */
+  /* On a phone the town sits above the words, instead of behind them */
   .hero {
     display: block;
     min-height: 0;
   }
-  .hero-image {
+  .hero-art {
     position: relative;
     height: 64vh;
     max-height: 560px;
-    object-position: 74% 50%;
-  }
-  .hero-scene,
-  [data-hero='art'] .hero-art {
-    bottom: auto;
-    height: 64vh;
-    max-height: 560px;
-  }
-  [data-hero='art'] .hero-art {
-    position: relative;
   }
   .hero-art img {
-    object-position: 64% 50%;
+    object-position: 74% 50%;
   }
-  .hero::after,
-  [data-hero='art'] .hero::after {
+  .hero::after {
     bottom: auto;
     height: 64vh;
     max-height: 560px;
-    background: linear-gradient(0deg, var(--night) 0%, rgba(11, 8, 6, 0) 35%),
-      linear-gradient(180deg, rgba(11, 8, 6, 0.6) 0%, rgba(11, 8, 6, 0) 22%);
+    background: linear-gradient(0deg, var(--night) 0%, rgba(15, 21, 41, 0) 35%),
+      linear-gradient(180deg, rgba(15, 21, 41, 0.6) 0%, rgba(15, 21, 41, 0) 22%);
   }
   .hero-content {
     margin-top: -40px;
@@ -798,30 +1002,71 @@ p {
   .hero-lede {
     font-size: 19px;
   }
+  .wall {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .paper,
+  .notice,
+  .reading-card,
+  .ledger,
+  .poster,
+  .envelope {
+    transform: none;
+  }
   .board {
-    --flap-w: min(30px, 7.4vw);
+    --flap-w: min(28px, 7vw);
+    padding: 14px;
+  }
+  .board-head .plate {
+    font-size: 16px;
+  }
+  .board-clock {
+    font-size: 13px;
+  }
+  .board-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    font-size: 13px;
+  }
+  .board-cols {
+    display: none;
+  }
+  .board-time {
     flex-wrap: nowrap;
-    gap: 12px;
-    padding: 18px 16px 14px;
+    gap: 10px;
   }
   .flaps {
     gap: 3px;
   }
   .board-label {
-    font-size: 10px;
-    letter-spacing: 0.16em;
+    font-size: 9px;
+    letter-spacing: 0.14em;
   }
-  .countdown-text {
-    font-size: 20px;
+  .board-caption {
+    font-size: 17px;
   }
-  .saying {
-    padding: 34px 24px;
+  .ledger dt {
+    font-size: 17px;
   }
-  .subscribe {
-    flex-direction: column;
+  .ledger dd {
+    font-size: 18px;
   }
-  .subscribe button {
-    padding: 13px 22px;
+  .stamp {
+    font-size: 17px;
+    right: 14px;
+    bottom: 12px;
+  }
+  .postage {
+    transform: scale(0.75);
+    transform-origin: top right;
+    right: 12px;
+  }
+  .envelope h2 {
+    max-width: 62%;
+  }
+  .subscribe input {
+    flex-basis: 100%;
   }
 }
 
@@ -833,5 +1078,8 @@ p {
   .flap .fold-bottom {
     animation: none;
     display: none;
+  }
+  .ticket {
+    transition: none;
   }
 }

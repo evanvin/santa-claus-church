@@ -62,7 +62,6 @@
 
   const board = document.querySelector('.board');
   const countdownText = document.getElementById('countdown-text');
-  const countdownSection = document.getElementById('countdown');
   if (board) {
     const units = {};
     board.querySelectorAll('.board-unit').forEach(function (unit) {
@@ -95,7 +94,9 @@
 
       if (left === 0 && !launched) {
         launched = true;
-        countdownSection.querySelector('.kicker').textContent = 'He has taken off';
+        const status = document.getElementById('board-status');
+        status.textContent = 'Departed';
+        status.classList.add('departed');
         countdownText.innerHTML =
           'He has left His home in the far north. <a href="pages/tracker.html">Follow His sleigh on the tracker &rarr;</a>';
         spoken.textContent = 'Santa has taken off.';
@@ -103,6 +104,13 @@
         spoken.textContent = days + ' days, ' + hours + ' hours and ' + minutes + ' minutes until lift-off.';
       }
     };
+    const clock = document.getElementById('board-clock');
+    const tickClock = function () {
+      if (clock) clock.textContent = new Date().toISOString().slice(11, 16) + ' UTC';
+    };
+    tickClock();
+    setInterval(tickClock, 15000);
+
     tick();
     // Tick just after each second turns over
     setTimeout(function () {
