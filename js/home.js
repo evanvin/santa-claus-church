@@ -104,9 +104,19 @@
         spoken.textContent = days + ' days, ' + hours + ' hours and ' + minutes + ' minutes until lift-off.';
       }
     };
+    // Lift-off and the station clock, in the reader's own time
+    const departs = new Date(liftOff(new Date()));
+    const timeFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+    const dateFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+    document.querySelectorAll('.local-departure').forEach(function (el) {
+      el.textContent = timeFormat.format(departs) + ', ' + dateFormat.format(departs);
+    });
+    document.querySelectorAll('.local-departure-time').forEach(function (el) {
+      el.textContent = timeFormat.format(departs) + ' your time';
+    });
     const clock = document.getElementById('board-clock');
     const tickClock = function () {
-      if (clock) clock.textContent = new Date().toISOString().slice(11, 16) + ' UTC';
+      if (clock) clock.textContent = timeFormat.format(new Date());
     };
     tickClock();
     setInterval(tickClock, 15000);
