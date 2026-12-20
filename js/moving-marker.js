@@ -1,5 +1,15 @@
 const sleighBellsAudio = new Audio("../sound/sleigh_bells.wav");
 sleighBellsAudio.volume = 0.3;
+
+// The route gives times in UTC; show them in the reader's own time. The
+// board can only flip English capitals and digits, so it's always "4:03 PM".
+function localTime(utc) {
+  const year = new Date().getUTCFullYear();
+  return new Date(Date.UTC(year, 11, utc.day, utc.hour, utc.minute)).toLocaleTimeString(
+    "en-US",
+    { hour: "numeric", minute: "2-digit" }
+  );
+}
 sleighBellsAudio.loop = true;
 
 Array.prototype.sample = function () {
@@ -344,8 +354,8 @@ L.Marker.MovingMarker = L.Marker.extend({
           nextCity.length > 34 ? station.city : nextCity
         ),
         this._spaceHelper(
-          "arrival time (utc)",
-          `${autc.hour}:${autc.minute.toString().padStart(2, "0")}`
+          "arrival time",
+          localTime(autc)
         ),
         "",
         this._spaceHelper(
@@ -360,7 +370,7 @@ L.Marker.MovingMarker = L.Marker.extend({
         "Flying",
         "-",
         nextCity.length > 34 ? station.city : nextCity,
-        `${autc.hour}:${autc.minute.toString().padStart(2, "0")}`,
+        localTime(autc),
         station.presentsDeliveredAtLastLocation.toLocaleString("en-US")
       );
     }
@@ -394,8 +404,8 @@ L.Marker.MovingMarker = L.Marker.extend({
             nextCity.length > 34 ? nextStation.city : nextCity
           ),
           this._spaceHelper(
-            "departure time (utc)",
-            `${dutc.hour}:${dutc.minute.toString().padStart(2, "0")}`
+            "departure time",
+            localTime(dutc)
           ),
           "",
           this._spaceHelper(
@@ -410,7 +420,7 @@ L.Marker.MovingMarker = L.Marker.extend({
           currentCity.length > 34 ? station.city : currentCity,
           station.population.toLocaleString("en-US"),
           nextCity.length > 34 ? nextStation.city : nextCity,
-          `${dutc.hour}:${dutc.minute.toString().padStart(2, "0")}`,
+          localTime(dutc),
           station.presentsDeliveredAtLastLocation.toLocaleString("en-US")
         );
       } else {
