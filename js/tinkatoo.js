@@ -18,6 +18,8 @@ function seeded(seed) {
 const rand = seeded(1225);
 
 function start() {
+  // While comparing heroes, ?hero=art shows the illustration instead
+  if (document.documentElement.dataset.hero === 'art') return;
   const probe = document.createElement('canvas');
   if (!holder || !(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
 

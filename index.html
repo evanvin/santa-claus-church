@@ -51,6 +51,11 @@
       imagesizes="100vw"
     />
     <link href="css/home.css" rel="stylesheet" type="text/css" />
+    <script>
+      // Which Valley of Tinkatoo to show while we compare: ?hero=art for the illustration
+      document.documentElement.dataset.hero =
+        new URLSearchParams(location.search).get('hero') === 'art' ? 'art' : '3d';
+    </script>
     <noscript><style>.board { display: none; }</style></noscript>
 
     <!-- Google Tag Manager -->
@@ -139,6 +144,14 @@
           alt="The Book of Claus, bound in red leather with a gilded title, on a wooden table beside a lantern, sleigh bells, holly, His spectacles, and a letter addressed to Him"
         />
         <div class="hero-scene" id="tinkatoo" aria-hidden="true"></div>
+        <div class="hero-art" id="tinkatoo-art">
+          <img
+            src="images/home/tinkatoo.svg"
+            width="1600"
+            height="900"
+            alt="The Valley of Tinkatoo at night: red-brick workshops with glowing windows, the clock tower, the Tinkatoo Works, and a great Christmas tree in the snowy square"
+          />
+        </div>
         <div class="hero-content">
           <p class="kicker">The Church of Santa Claus</p>
           <h1>Something real to believe in.</h1>
@@ -338,5 +351,6 @@
 
     <script src="js/home.js"></script>
     <script type="module" src="js/tinkatoo.js"></script>
+    <script src="js/snowfall.js"></script>
   </body>
 </html>

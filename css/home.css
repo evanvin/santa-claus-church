@@ -238,6 +238,36 @@ p {
   object-fit: cover;
   object-position: 65% 50%;
 }
+/* The illustrated Valley of Tinkatoo, with snow falling over it */
+.hero-art {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+[data-hero='art'] .hero-art {
+  display: block;
+}
+[data-hero='art'] .hero-scene,
+[data-hero='art'] .hero-image {
+  display: none;
+}
+/* The illustration is brighter than the 3D night, so shade more behind the words */
+[data-hero='art'] .hero::after {
+  background: linear-gradient(90deg, rgba(11, 8, 6, 0.9) 0%, rgba(11, 8, 6, 0.72) 30%, rgba(11, 8, 6, 0) 52%),
+    linear-gradient(0deg, var(--night) 0%, rgba(11, 8, 6, 0) 22%);
+}
+.hero-art img,
+.hero-art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-art img {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
 /* The 3D Valley of Tinkatoo fades in over the still once it's ready */
 .hero-scene {
   position: absolute;
@@ -741,12 +771,20 @@ p {
     max-height: 560px;
     object-position: 74% 50%;
   }
-  .hero-scene {
+  .hero-scene,
+  [data-hero='art'] .hero-art {
     bottom: auto;
     height: 64vh;
     max-height: 560px;
   }
-  .hero::after {
+  [data-hero='art'] .hero-art {
+    position: relative;
+  }
+  .hero-art img {
+    object-position: 64% 50%;
+  }
+  .hero::after,
+  [data-hero='art'] .hero::after {
     bottom: auto;
     height: 64vh;
     max-height: 560px;
