@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-<html
-  lang="en"
-  data-wf-page="santa-33ce40c0-fc71"
-  data-wf-site="santa-44d43776-fc71"
->
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Church of Santa Claus | Santa Countdown &amp; Live Santa Tracker</title>
     <meta
       name="description"
       content="The Church of Santa Claus is a community that follows the teachings of Santa. Count down to Christmas Eve and track Santa's sleigh live around the world."
     />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.santaclaus.church/" />
     <meta content="Church of Santa Claus" property="og:title" />
     <meta content="The Church of Santa Claus is a community that follows the teachings of Santa. Count down to Christmas Eve and track Santa's sleigh live around the world." property="og:description" />
     <meta content="website" property="og:type" />
@@ -21,29 +19,11 @@
     <meta content="630" property="og:image:height" />
     <meta content="Church of Santa Claus" property="og:site_name" />
     <meta content="en_US" property="og:locale" />
+    <meta content="summary_large_image" name="twitter:card" />
     <meta content="Church of Santa Claus" name="twitter:title" />
     <meta content="The Church of Santa Claus is a community that follows the teachings of Santa. Count down to Christmas Eve and track Santa's sleigh live around the world." name="twitter:description" />
     <meta content="https://www.santaclaus.church/images/og-image.jpg" name="twitter:image" />
-    <link rel="canonical" href="https://www.santaclaus.church/" />
-    <meta content="summary_large_image" name="twitter:card" />
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <meta name="msapplication-TileColor" content="#da532c" />
-    <meta name="theme-color" content="#18a76b" />
-    <link href="css/normalize.css" rel="stylesheet" type="text/css" />
-    <link href="css/extra.css" rel="stylesheet" type="text/css" />
-    <link href="css/main.css" rel="stylesheet" type="text/css" />
-    <link href="css/flip-clock.css" rel="stylesheet" type="text/css" />
-    <!-- [if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js" type="text/javascript"></script><![endif] -->
-    <script type="text/javascript">
-      !(function (o, c) {
-        var n = c.documentElement,
-          t = ' w-mod-';
-        (n.className += t + 'js'),
-          ('ontouchstart' in o ||
-            (o.DocumentTouch && c instanceof DocumentTouch)) &&
-            (n.className += t + 'touch');
-      })(window, document);
-    </script>
+    <meta name="theme-color" content="#0b0806" />
 
     <link
       rel="apple-touch-icon"
@@ -63,11 +43,11 @@
       href="./images/favicon/favicon-16x16.png"
     />
     <link rel="manifest" href="./images/favicon/site.webmanifest" />
-    <link
-      rel="mask-icon"
-      href="./images/favicon/safari-pinned-tab.svg"
-      color="#5bbad5"
-    />
+    <link rel="preload" as="image" href="images/home/tinkatoo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="fonts/Ultra.woff2" type="font/woff2" crossorigin />
+    <link href="css/home.css" rel="stylesheet" type="text/css" />
+    <noscript><style>.board-time { display: none; }</style></noscript>
+
     <!-- Google Tag Manager -->
     <script>
       (function (w, d, s, l, i) {
@@ -83,8 +63,7 @@
     </script>
     <!-- End Google Tag Manager -->
 
-    <title>Church of Santa Claus | Santa Countdown &amp; Live Santa Tracker</title>
-      <script type="application/ld+json">
+    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -109,7 +88,8 @@
     }
     </script>
   </head>
-  <body class="body">
+
+  <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript
       ><iframe
@@ -120,545 +100,273 @@
       ></iframe
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <!-- <video class="jingle-bells-video" id="sinatra" autoplay muted controls>
-      <source
-        src="./images/Frank Sinatra - Jingle Bells.mp4"
-        type="video/mp4"
-      />
-      Your browser does not `support HTML5 video.
-    </video> -->
 
-    <div
-      data-w-id="santa-4bc497b4-fc72"
-      style="display: flex; opacity: 1"
-      class="loading"
-    >
-      <div class="loading-wrapper">
-        <img
-          src="images/logo_santa_head.svg"
-          width="200"
-          alt="Santa Loading Icon"
-          class="logo-loading"
-        />
-      </div>
-    </div>
-    <div class="site-wrapper">
-      <div class="hero-section">
-        <div class="navbar">
-          <div class="content-wrapper nav">
-            <a href="index.html#" class="logo w-inline-block">
-              <div class="santa-logo w-embed">
-                <img
-                  src="images/logo_name.svg"
-                  height="24"
-                  alt="Church of Santa Claus"
-                  class="logo-loading"
-                />
-              </div>
-            </a>
-            <div class="nav-link-wrapper">
-              <a
-                href="pages/tracker.html"
-                target="_blank"
-                class="nav-link nav w-inline-block"
-              >
-                <div>Track</div>
-              </a>
-              <a
-                href="index.html#countdown"
-                class="nav-link nav w-inline-block"
-              >
-                <div>Countdown</div>
-              </a>
-              <a
-                href="index.html#adventures"
-                class="nav-link nav w-inline-block"
-              >
-                <div>Adventures</div>
-              </a>
-              <a href="index.html#our-work" class="nav-link nav w-inline-block">
-                <div>Our Work</div>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div data-w-id="santa-66591dc0-fc72" class="content-wrapper hero">
-          <div class="social-links">
-            <div class="text-block">Follow us</div>
-            <div class="icon social w-embed">
-              <svg
-                width="25"
-                height="25"
-                viewbox="0 0 25 25"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M2.5 16.7L2.5 8.3C2.5 5.0968 5.09675 2.5 8.3 2.5L16.7 2.5C19.9033 2.5 22.5 5.0968 22.5 8.29999L22.5 16.7C22.5 19.9032 19.9033 22.5 16.7 22.5L8.3 22.5C5.09675 22.5 2.5 19.9032 2.5 16.7ZM4.49998 16.9C4.49998 18.8882 6.11176 20.5 8.09998 20.5L16.9 20.5C18.8882 20.5 20.5 18.8882 20.5 16.9L20.5 8.1C20.5 6.1118 18.8882 4.5 16.9 4.5L8.09998 4.5C6.11176 4.5 4.49998 6.1118 4.49998 8.1L4.49998 16.9ZM5.99998 7.25C5.99998 6.5596 6.55963 6 7.24998 6C7.94034 6 8.49998 6.5596 8.49998 7.25C8.49998 7.9404 7.94034 8.5 7.24998 8.5C6.55963 8.5 5.99998 7.9404 5.99998 7.25ZM7.49998 12.5C7.49998 9.7386 9.73856 7.5 12.5 7.5C15.2614 7.5 17.5 9.7386 17.5 12.5C17.5 15.2614 15.2614 17.5 12.5 17.5C9.73856 17.5 7.49998 15.2614 7.49998 12.5ZM9.49998 12.5C9.49998 14.1569 10.8432 15.5 12.5 15.5C14.1569 15.5 15.5 14.1569 15.5 12.5C15.5 10.8431 14.1569 9.5 12.5 9.5C10.8432 9.5 9.49998 10.8431 9.49998 12.5Z"
-                  fill="white"
-                ></path>
-              </svg>
-            </div>
-            <div class="icon social w-embed">
-              <svg
-                width="25"
-                height="25"
-                viewbox="0 0 25 25"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M6.51238 2.04079C6.85373 2.81039 7.08442 3.63759 7.18815 4.50559C6.65701 3.61969 5.81598 2.93909 4.81378 2.61869C5.30564 3.44799 5.66278 4.36639 5.8552 5.34399C5.02112 6.12679 4.5 7.24209 4.5 8.47649C4.5 10.8466 6.42147 12.7683 8.79155 12.7683C9.1279 12.7683 9.45546 12.7303 9.7696 12.6571C9.5906 16.2239 7.88203 19.3862 5.28551 21.5029C5.91935 21.8723 6.65656 22.084 7.44309 22.084C8.93204 22.084 10.2456 21.3263 11.0153 20.1748C10.9929 20.8782 10.7999 21.54 10.4785 22.1186C10.4964 22.119 10.5143 22.119 10.5324 22.119C12.6118 22.119 14.3463 20.6397 14.7406 18.6764C14.8387 19.0365 14.8912 19.4156 14.8912 19.807C14.8912 20.0836 14.8642 20.3524 14.8142 20.6145C16.5191 20.0684 17.76 18.4835 17.7945 16.6054C18.9457 18.0742 19.6318 19.9247 19.6318 21.9355C19.6318 22.2819 19.6114 22.6235 19.5717 22.9592C20.7894 21.06 21.5 18.8041 21.5 16.3805C21.5 8.48659 14.9605 4.16979 9.28918 4.16979C9.10314 4.16979 8.91805 4.17399 8.73395 4.18229C8.12886 3.34369 7.37302 2.61609 6.51238 2.04079Z"
-                  fill="white"
-                ></path>
-              </svg>
-            </div>
-          </div>
-          <div class="content-hero">
-            <div class="tagline">
-              <div class="tagline-line"></div>
-              <h5 class="heading-tagline">Join us for...</h5>
-            </div>
-            <h1 class="h1-title">Something real to believe in!</h1>
-            <a href="index.html#Content" class="link-to hero w-inline-block">
-              <div>scroll down</div>
-              <div class="icon-scroll w-embed">
-                <svg
-                  width="16"
-                  height="24"
-                  viewbox="0 0 16 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M16 16L14.59 14.59L9 20.17V0H7V20.17L1.42 14.58L0 16L8 24L16 16Z"
-                    fill="currentColor"
-                  ></path>
-                </svg>
-              </div>
-            </a>
-          </div>
-          <div class="nav-slider">
-            <div class="nav-slider-links">
-              <a href="index.html#" class="slider-link">Start</a
-              ><a href="index.html#" class="slider-link">01</a
-              ><a href="index.html#" class="slider-link">02</a
-              ><a href="index.html#" class="slider-link">03</a>
-            </div>
-            <div class="indicator-line">
-              <div class="indicator"></div>
-            </div>
-          </div>
-        </div>
-        <img
-          src="images/HG.webp"
-          srcset="
-            images/HG-p-500.webp   500w,
-            images/HG-p-800.webp   800w,
-            images/HG-p-1080.webp 1080w,
-            images/HG.webp        1920w
-          "
-          sizes="(max-width: 1920px) 100vw, 1920px"
-          data-w-id="santa-8d820f2d-52d3"
-          alt=""
-          class="hg"
-        /><img
-          src="images/MGG.webp"
-          srcset="
-            images/MGG-p-500.webp   500w,
-            images/MGG-p-800.webp   800w,
-            images/MGG-p-1080.webp 1080w,
-            images/MGG-p-1600.webp 1600w,
-            images/MGG.webp        1920w
-          "
-          sizes="(max-width: 1920px) 100vw, 1920px"
-          data-w-id="santa-f095a42a-d5ae"
-          alt=""
-          class="mg"
-        /><img
-          src="images/VGG.webp"
-          srcset="
-            images/VGG-p-500.webp  500w,
-            images/VGG-p-800.webp  800w,
-            images/VGG.webp       1920w
-          "
-          sizes="(max-width: 1920px) 100vw, 1920px"
-          data-w-id="santa-cf7ed2c0-d483"
-          alt=""
-          class="vg"
-        />
-        <div class="gradient-hero"></div>
-      </div>
-      <div class="content-section">
-        <div id="Content" class="content-wrapper content clear-bottom-margin">
-          <div class="grid">
-            <div id="santa-f9b598d2-fc72" class="content-text">
-              <div class="count">01</div>
-              <div class="tagline">
-                <div class="tagline-line"></div>
-                <h5 class="heading-tagline">Santa Claus</h5>
-              </div>
-              <h2 class="head">Who are we?</h2>
-              <p>
-                We are one community of like-minded individuals who follow the
-                teachings and beliefs brought to us by Santa Claus. If you let
-                Him, He will fill your soul up with joy and comfort all year
-                round.<br /><br />
-                If you're looking for or curious about alternative life
-                guidance, as S.C. teaches, all you have to do is ask for it.
-              </p>
-              <a href="index.html#" class="link-to hero more w-inline-block">
-                <!-- <div>read more</div>
-                <div class="icon-scroll more w-embed">
-                  <svg
-                    width="16"
-                    height="24"
-                    viewbox="0 0 16 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M16 16L14.59 14.59L9 20.17V0H7V20.17L1.42 14.58L0 16L8 24L16 16Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div> -->
-              </a>
-            </div>
-            <img loading="lazy"
-              src="images/01.jpeg"
-              id="santa-243a8b58-fc73"
-              alt="Santa Claus going down chimney"
-              class="image _01"
-            />
-          </div>
-        </div>
-        <div class="content-wrapper content clear-bottom-margin">
-          <div>
-            <div class="small-title-1">Only</div>
-            <div id="countdown"></div>
-            <div class="small-title-1 text-right">
-              until Santa takes off on his annual journey...
-            </div>
-          </div>
-        </div>
-        <div
-          class="content-wrapper content clear-bottom-margin"
-          id="adventures"
-        >
-          <div class="grid">
-            <div id="santa-377b4c66-fc73" class="content-text">
-              <div class="count">02</div>
-              <div class="tagline">
-                <div class="tagline-line"></div>
-                <h5 class="heading-tagline">The Adventures of Santa Claus</h5>
-              </div>
-              <h2 class="head">Embracing His adventures!</h2>
-              <p>
-                You are not required to read or dedicate time to Santa Claus to
-                be protected by the comfort of His love. However, if you'd like,
-                He has provided us with readings and teachings of His work for
-                you to indulge.
-              </p>
-              <a
-                href="pages/teachings.html"
-                class="link-to hero more w-inline-block"
-              >
-                <div>view sacred text</div>
-                <div class="icon-scroll more w-embed">
-                  <svg
-                    width="16"
-                    height="24"
-                    viewbox="0 0 16 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M16 16L14.59 14.59L9 20.17V0H7V20.17L1.42 14.58L0 16L8 24L16 16Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </a>
-            </div>
-            <img loading="lazy"
-              src="images/02.jpg"
-              id="santa-68d48ff2-fc73"
-              alt="A book, tree, and mug in front of a fireplace"
-              class="image"
-            />
-          </div>
-        </div>
-        <div class="content-wrapper content metrics clear-bottom-margin">
-          <div class="grid">
-            <div class="metric">
-              <div class="icon">
-                <img loading="lazy" src="./images/icons/globe.svg" alt="globe" />
-              </div>
-              <strong>195</strong>
-              <span>Countries Visited</span>
-            </div>
-            <div class="metric">
-              <div class="icon">
-                <img loading="lazy" src="./images/icons/gift.svg" alt="gift" />
-              </div>
-              <strong>7.7 Billion</strong>
-              <span>Gifts Delivered</span>
-            </div>
-            <div class="metric">
-              <div class="icon">
-                <img loading="lazy" src="./images/icons/cookie.svg" alt="cookie" />
-              </div>
-              <strong>3.1 Billion</strong>
-              <span>Cookies</span>
-            </div>
-            <div class="metric">
-              <div class="icon">
-                <img loading="lazy" src="./images/icons/milk.svg" alt="milk" />
-              </div>
-              <strong>1.5 Billion</strong>
-              <span>Glasses of Milk</span>
-            </div>
-            <div class="metric">
-              <div class="icon">
-                <img loading="lazy" src="./images/icons/reindeer.svg" alt="reindeer" />
-              </div>
-              <strong>6,500</strong>
-              <span>Pounds of Reindeer Feed</span>
-            </div>
-            <div class="metric">
-              <div class="icon">
-                <img loading="lazy" src="./images/icons/elf.svg" alt="elf" />
-              </div>
-              <strong>156,443</strong>
-              <span>Elves</span>
-            </div>
-            <div class="metric">
-              <div class="icon">
-                <img loading="lazy" src="./images/icons/sleigh.svg" alt="sleigh" />
-              </div>
-              <strong>35</strong>
-              <span>Sleighs</span>
-            </div>
-            <div class="metric">
-              <div class="icon">
-                <img loading="lazy" src="./images/icons/santa.svg" alt="santa" />
-              </div>
-              <strong>1</strong>
-              <span>Jolly Man</span>
-            </div>
-          </div>
-        </div>
-        <div class="content-wrapper content clear-bottom-margin" id="our-work">
-          <div class="grid">
-            <div id="santa-c35c4866-fc73" class="content-text">
-              <div class="count">03</div>
-              <div class="tagline">
-                <div class="tagline-line"></div>
-                <h5 class="heading-tagline">our work</h5>
-              </div>
-              <h2 class="head">Looking to help out?</h2>
-              <p class="mb-0">
-                We are currently still getting set up, but feel free to reach
-                out if you believe there is a Workshop you think the Church of
-                Santa Claus could benefit from.<br /><br />
-                In the future, we will be building up the following Workshops:
-              </p>
-              <ul class="workshops">
-                <li>Toy Worshop</li>
-                <li>Nursing Home Christmas Tree Outreach Workshop</li>
-                <li>Beer Drinking Workshop</li>
-                <li>Dog Sledding Workshop</li>
-              </ul>
-              <a href="index.html#" class="link-to hero more w-inline-block">
-                <!-- <div>read more</div>
-                <div class="icon-scroll more w-embed">
-                  <svg
-                    width="16"
-                    height="24"
-                    viewbox="0 0 16 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M16 16L14.59 14.59L9 20.17V0H7V20.17L1.42 14.58L0 16L8 24L16 16Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div> -->
-              </a>
-            </div>
-            <img loading="lazy"
-              src="images/03.jpg"
-              id="santa-d904e3a8-fc73"
-              alt="Christmas tree farm"
-              class="image"
-            />
-          </div>
-        </div>
+    <header class="site-header">
+      <a href="index.html" class="logo"
+        ><img
+          src="images/logo_name.svg"
+          width="263"
+          height="24"
+          alt="Church of Santa Claus"
+      /></a>
+      <nav class="nav" aria-label="Main">
+        <a href="pages/teachings.html">The Book</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#our-work">Our Work</a>
+        <a href="pages/tracker.html" class="nav-track">Track Santa</a>
+      </nav>
+    </header>
 
-        <div class="content-wrapper content clear-bottom-margin" id="tracker">
-          <div class="grid">
-            <div class="content-text">
-              <div class="count">04</div>
-              <div class="tagline">
-                <div class="tagline-line"></div>
-                <h5 class="heading-tagline">Where is Jolly Old Nick?</h5>
-              </div>
-              <h2 class="head">Track Santa's annual pilgrimage!</h2>
-              <p>
-                On the Day of a Million Joys, you can track His route. He starts
-                close to 9 PM on Decemeber 24th, traveling all over the world
-                bringing joy and gifts.
-              </p>
-              <a
-                href="pages/tracker.html"
-                class="link-to hero more w-inline-block"
-              >
-                <div>track the sleigh</div>
-                <div class="icon-scroll more w-embed">
-                  <svg
-                    width="16"
-                    height="24"
-                    viewbox="0 0 16 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M16 16L14.59 14.59L9 20.17V0H7V20.17L1.42 14.58L0 16L8 24L16 16Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </a>
-            </div>
-            <img loading="lazy" src="images/04.jpg" alt="Snowy main street" class="image" />
+    <main>
+      <!-- Hero: the Valley of Tinkatoo at night -->
+      <section class="hero">
+        <div class="hero-art" id="tinkatoo-art">
+          <img
+            src="images/home/tinkatoo.svg"
+            width="1600"
+            height="900"
+            alt="The Valley of Tinkatoo at night: red-brick workshops with glowing windows, the clock tower, the Tinkatoo Works, and a great Christmas tree in the snowy square"
+          />
+        </div>
+        <div class="hero-content">
+          <p class="plate plate-small">The Church of Santa Claus</p>
+          <h1>Something real to believe in.</h1>
+          <p class="hero-lede">
+            We follow the teachings of Santa Claus: give in secret, make room by
+            the fire for anyone who has no one, and believe, especially when
+            it's dark.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="pages/teachings.html"
+              >Open the Book of Claus</a
+            >
+            <a class="button button-ghost" href="pages/tracker.html"
+              >Track Santa</a
+            >
           </div>
         </div>
+      </section>
 
-        <div class="content-wrapper content clear-bottom-margin newsletter">
-          <div class="text-center">
-            <h2>Newsletter</h2>
+      <!-- Below the hero: a walk along the lamplit brick wall of Tinkatoo -->
+      <div class="wall">
+        <!-- Countdown: the station departure board -->
+        <section class="station" id="countdown" aria-labelledby="departures">
+          <div class="board">
+            <div class="board-head">
+              <h2 class="plate" id="departures">Departures</h2>
+              <span class="board-clock" id="board-clock" aria-hidden="true"></span>
+            </div>
+            <div class="board-table" role="table" aria-label="Next departure">
+              <div class="board-row board-cols" role="row">
+                <span role="columnheader">Service</span>
+                <span role="columnheader">Departs</span>
+                <span role="columnheader">From</span>
+                <span role="columnheader">Status</span>
+              </div>
+              <div class="board-row" role="row">
+                <span role="cell">The Sleigh</span>
+                <span role="cell" class="local-departure">21:00 UTC, Dec 24</span>
+                <span role="cell">Valley of Tinkatoo</span>
+                <span role="cell" class="board-status" id="board-status">On time</span>
+              </div>
+            </div>
+            <div class="board-time" aria-hidden="true">
+              <div class="board-unit" data-unit="days">
+                <div class="flaps"></div>
+                <span class="board-label">Days</span>
+              </div>
+              <div class="board-unit" data-unit="hours">
+                <div class="flaps"></div>
+                <span class="board-label">Hours</span>
+              </div>
+              <div class="board-unit" data-unit="minutes">
+                <div class="flaps"></div>
+                <span class="board-label">Minutes</span>
+              </div>
+              <div class="board-unit" data-unit="seconds">
+                <div class="flaps"></div>
+                <span class="board-label">Seconds</span>
+              </div>
+            </div>
+            <p class="board-caption" id="countdown-text">
+              Until He leaves His home in the far north on the Day of a Million
+              Joys.
+            </p>
+          </div>
+        </section>
+
+        <!-- Who we are: a notice pinned to the wall -->
+        <section class="pinned" id="who">
+          <article class="paper notice">
+            <p class="notice-head">Notice</p>
+            <h2>One community, gathered around His light</h2>
+            <p>
+              We are one community of like-minded people who follow the
+              teachings and beliefs brought to us by Santa Claus. If you let
+              Him, He will fill your soul with joy and comfort all year round.
+            </p>
+            <p>
+              If you're looking for, or curious about, a different kind of
+              guidance, all you have to do is ask for it.
+            </p>
+            <p class="notice-saying">
+              Give as He gives: quietly, gladly, and without keeping score.
+            </p>
+            <p class="notice-sign">The Church of Santa Claus</p>
+          </article>
+        </section>
+
+        <!-- The Book of Claus: the reading room -->
+        <section class="reading" id="book" aria-labelledby="reading-room">
+          <h2 class="plate" id="reading-room">The Reading Room</h2>
+          <div class="reading-body">
+            <img
+              class="reading-image"
+              src="images/home/book-open-1600.webp"
+              srcset="
+                images/home/book-open-1000.webp 1000w,
+                images/home/book-open-1600.webp 1600w
+              "
+              sizes="(max-width: 900px) 100vw, 55vw"
+              width="1600"
+              height="1000"
+              loading="lazy"
+              alt="The Book of Claus lying open by lantern light at its contents and the first chapter, The Blizzard"
+            />
+            <article class="paper reading-card">
+              <h3>The Book of Claus</h3>
+              <p class="excerpt">
+                Long ago, in the far north, there came a night when the worst
+                storm anyone could remember swept across the snow. Through the
+                howling white walked a young reindeer, carrying a small bundle
+                gently in her teeth. Where she had found it, no one has ever
+                learned.
+              </p>
+              <p>
+                It tells how He came to be: Flurry, the Forest of Nimmerdee,
+                the Nimmerfolk, and the hidden Valley of Tinkatoo.
+              </p>
+              <a class="paper-link" href="pages/teachings.html">Open the Book &rarr;</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- The numbers: the Works' production report -->
+        <section class="pinned">
+          <article class="paper ledger" aria-labelledby="report">
+            <p class="ledger-top">The Tinkatoo Works</p>
+            <h2 id="report">Production Report</h2>
+            <p class="ledger-sub">For the year, checked twice</p>
+            <dl>
+              <div><dt>Countries visited</dt><dd>195</dd></div>
+              <div><dt>Gifts delivered</dt><dd>7.7 billion</dd></div>
+              <div><dt>Cookies eaten</dt><dd>3.1 billion</dd></div>
+              <div><dt>Glasses of milk</dt><dd>1.5 billion</dd></div>
+              <div><dt>Pounds of reindeer feed</dt><dd>6,500</dd></div>
+              <div><dt>Nimmerfolk at the benches</dt><dd>156,443</dd></div>
+              <div><dt>Sleighs in service</dt><dd>35</dd></div>
+              <div><dt>Jolly men</dt><dd>1</dd></div>
+            </dl>
+            <p class="stamp" aria-hidden="true">Approved</p>
+          </article>
+        </section>
+
+        <!-- Our work: a help wanted poster -->
+        <section class="pinned" id="our-work">
+          <article class="paper poster">
+            <p class="poster-top">The Tinkatoo Works</p>
+            <h2>Help Wanted</h2>
+            <p>
+              We are still getting set up, but we'd love to hear from you if
+              there's a Workshop you think the Church of Santa Claus could
+              benefit from. In time, we'll be opening these Workshops:
+            </p>
+            <ul class="workshops">
+              <li>The Toy Workshop</li>
+              <li>Nursing Home Christmas Tree Outreach</li>
+              <li>The Beer Drinking Workshop</li>
+              <li>The Dog Sledding Workshop</li>
+            </ul>
+            <p class="poster-foot">
+              Apply in person, or
+              <a href="mailto:evanv511@gmail.com">by letter</a>.
+            </p>
+          </article>
+        </section>
+
+        <!-- Track Santa: the dispatch yard -->
+        <section class="yard" id="tracker" aria-labelledby="dispatch">
+          <h2 class="plate" id="dispatch">The Dispatch Yard</h2>
+          <p>
+            Every Christmas Eve, starting at <span class="local-departure-time">9 PM UTC</span>, He sets out from
+            Tinkatoo and travels west with the darkness, visiting every home on
+            His list before the sun can catch Him. Follow Him city by city.
+          </p>
+          <a class="ticket" href="pages/tracker.html">
+            <span class="ticket-paper">
+              <span class="ticket-body">
+                <span class="ticket-top">Tinkatoo Railway &middot; Admit one</span>
+                <span class="ticket-main">Follow the Sleigh</span>
+                <span class="ticket-sub"><span class="local-departure">Dec 24 &middot; 21:00 UTC</span> &middot; Tinkatoo to everywhere</span>
+              </span>
+              <span class="ticket-stub" aria-hidden="true">
+                <span class="ticket-no">N&ordm;</span>
+                <span class="ticket-serial">001225</span>
+              </span>
+            </span>
+          </a>
+        </section>
+
+        <!-- Newsletter: a letter from Tinkatoo -->
+        <section class="letters" id="newsletter">
+          <div class="paper envelope">
+            <div class="postage" aria-hidden="true">
+              <span class="stamp-art"></span>
+              <span class="postmark">Tinkatoo</span>
+            </div>
+            <h2>Letters from Tinkatoo</h2>
             <p>Want to hear more about the great adventures of Santa Claus?</p>
-            <div>
-              <div>
-                <div
-                  class="subscribe-form"
-                >
-                  <div class="form-group d-flex">
-                    <input
-                      type="email"
-                      required
-                      class="form-control"
-                      id="email-input"
-                      placeholder="Enter email address"
-                      name="email"
-                    />
-                    <button id="submit" value="Subscribe" class="submit px-3">
-                      Submit
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <form class="subscribe" id="subscribe" novalidate>
+              <label for="email-input">Your address</label>
+              <input
+                type="email"
+                required
+                id="email-input"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+              <button type="submit" id="submit">Send it</button>
+            </form>
+            <p class="subscribe-status" id="subscribe-status" role="status"></p>
           </div>
-        </div>
+        </section>
       </div>
+    </main>
 
-      <div class="footer">
-        <div class="content-wrapper content footer">
-          <div class="grid footer">
-            <div id="santa-ea247ba8-fc73" class="footer-left">
-              <div class="top">
-                <a href="index.html#" class="logo footer w-inline-block">
-                  <!-- <div class="santa-logo w-embed">
-                    <svg
-                      width="108"
-                      height="24"
-                      viewbox="0 0 108 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <g clip-path="url(#clip0)">
-                        <path
-                          d="M0.96 23H9.856V22.552C6.656 22.136 5.696 20.792 5.696 17.56V2.872H5.888L14.208 23.032H15.36L22.816 2.872H22.976V20.728C22.976 22.008 22.176 22.456 19.904 22.552V23H30.944V22.552C28.256 22.456 27.616 21.944 27.616 20.728V2.968C27.616 1.752 28.256 1.208 30.944 1.112V0.695999H22.784L16.736 17.144H16.576L9.984 0.695999H0.96V1.112C3.712 1.176 4.896 2.648 4.896 4.568V17.56C4.896 20.792 3.968 22.168 0.96 22.552V23Z"
-                          fill="white"
-                        ></path>
-                        <path
-                          d="M52.128 23.352H53.664V6.104C53.664 2.936 54.528 1.56 57.536 1.112V0.695999H48.448V1.112C51.68 1.496 52.864 2.936 52.864 6.104V16.728H52.832L40.512 0.695999H32.96V1.112C35.712 1.24 36.896 2.872 36.896 4.824V17.56C36.896 20.792 35.968 22.168 32.96 22.552V23H41.984V22.552C38.72 22.2 37.696 20.792 37.696 17.56V4.728H37.728L52.128 23.352Z"
-                          fill="white"
-                        ></path>
-                        <path
-                          d="M63.6 23H75.696V22.552C72.848 22.488 71.984 21.944 71.984 20.728V1.272H72.752C75.216 1.272 77.136 3.736 79.376 8.088L79.856 8.024L79.696 0.695999H59.568L59.376 8.024L59.856 8.088C62.128 3.64 64.08 1.272 66.512 1.272H67.312V20.728C67.312 21.944 66.416 22.488 63.6 22.552V23Z"
-                          fill="white"
-                        ></path>
-                        <path
-                          d="M102.128 23.352H103.664V6.104C103.664 2.936 104.528 1.56 107.536 1.112V0.695999H98.448V1.112C101.68 1.496 102.864 2.936 102.864 6.104V16.728H102.832L90.512 0.695999H82.96V1.112C85.712 1.24 86.896 2.872 86.896 4.824V17.56C86.896 20.792 85.968 22.168 82.96 22.552V23H91.984V22.552C88.72 22.2 87.696 20.792 87.696 17.56V4.728H87.728L102.128 23.352Z"
-                          fill="white"
-                        ></path>
-                      </g>
-                      <defs>
-                        <clippath id="clip0">
-                          <rect width="108" height="24" fill="white"></rect>
-                        </clippath>
-                      </defs>
-                    </svg>
-                  </div> -->
-                  <!-- <div class="santa-logo w-embed">
-                    <img
-                      src="images/logo_name.svg"
-                      height="24"
-                      alt="Church of Santa Claus"
-                      class="logo-loading"
-                    />
-                  </div> -->
-                </a>
-                <div class="footer-text">
-                  Join us &amp; discover your new life!
-                </div>
-              </div>
-              <div class="copyright">
-                Copyright 2022 CoSC, Inc. Terms &amp; Privacy<br />A concept by
-                <a href="https://evan.vin/" target="_blank" class="author"
-                  >Evan Vinciguerra</a
-                >
-              </div>
-            </div>
-            <div id="santa-fa49fc88-fc73" class="footer-right">
-              <div class="links">
-                <div id="santa-0cbbe372-fc74" class="footer-links _02">
-                  <h4>Contact</h4>
-                  <a href="mailto:evanv511@gmail.com" class="footer-link"
-                    >Email Us</a
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <img
+          src="images/logo_name.svg"
+          width="198"
+          height="18"
+          alt="Church of Santa Claus"
+          loading="lazy"
+        />
+        <p>Join us &amp; discover your new life!</p>
       </div>
-    </div>
-    <script
-      src="js/vendor/jquery-3.7.1.min.js"
-      type="text/javascript"
-    ></script>
-    <script src="js/extra.js" type="text/javascript"></script>
-    <script src="js/main.js" type="text/javascript"></script>
-    <script src="js/flip-clock.js" type="text/javascript"></script>
-    <!-- [if lte IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/placeholders/3.0.2/placeholders.min.js"></script><![endif] -->
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=UA-156600534-1"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
+      <div class="footer-links">
+        <a href="pages/teachings.html">The Book of Claus</a>
+        <a href="pages/tracker.html">Santa Tracker</a>
+        <a href="mailto:evanv511@gmail.com">Email us</a>
+      </div>
+      <p class="footer-small">
+        &copy; <span id="year">2026</span> Church of Santa Claus. A concept by
+        <a href="https://evan.vin/" target="_blank" rel="noopener">Evan Vinciguerra</a>.
+      </p>
+    </footer>
 
-      gtag('config', 'UA-156600534-1');
-    </script>
+    <script src="js/home.js"></script>
+    <script src="js/snowfall.js"></script>
   </body>
 </html>

@@ -1,0 +1,1142 @@
+/* ---------------------------------------
+ Church of Santa Claus: home page
+ A walk through the Valley of Tinkatoo at night
+----------------------------------------- */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../fonts/EBGaramond.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../fonts/EBGaramond-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Serif Display';
+  src: url('../fonts/SerifDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sans Serif';
+  src: url('../fonts/SansSerif-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+/* A Clarendon-style slab, the lettering of Victorian railway and factory signs */
+@font-face {
+  font-family: 'Ultra';
+  src: url('../fonts/Ultra.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --night: #0f1529;
+  --cream: #f3e7cf;
+  --muted: rgba(243, 231, 207, 0.74);
+  --gold: #e2b65e;
+  --gold-bright: #f3d58a;
+  --enamel: #1e3b2e;
+  --paper: #efe3c6;
+  --ink: #2a2018;
+  --ink-soft: #5a4836;
+  --signal-red: #a8291c;
+  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --display: 'Serif Display', Georgia, serif;
+  --slab: 'Ultra', 'Rockwell', Georgia, serif;
+  --sans: 'Sans Serif', Arial, sans-serif;
+  /* One tile of brick, two courses high, staggered */
+  --brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Crect width='96' height='48' fill='%23261009'/%3E%3Crect x='1' y='1' width='46' height='22' fill='%235c2418'/%3E%3Crect x='49' y='1' width='46' height='22' fill='%23531f15'/%3E%3Crect x='-23' y='25' width='46' height='22' fill='%2357231a'/%3E%3Crect x='25' y='25' width='46' height='22' fill='%23612719'/%3E%3Crect x='73' y='25' width='46' height='22' fill='%23562116'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--gold);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 0 0 18px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------
+ ENAMEL PLATES
+ Dark green enamel, a gold border, a rivet in each corner
+----------------------------------------- */
+.plate {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 0.45em 1.1em 0.4em;
+  font-family: var(--slab);
+  font-weight: 400;
+  font-size: clamp(20px, 2.4vw, 30px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ecc96f;
+  background: radial-gradient(circle at 9px 9px, #c9a04c 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #c9a04c 2.5px, transparent 3px),
+    radial-gradient(circle at 9px calc(100% - 9px), #c9a04c 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #c9a04c 2.5px, transparent 3px),
+    linear-gradient(180deg, #24473a, var(--enamel));
+  border: 3px solid #c9a04c;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px var(--enamel), inset 0 0 0 4px rgba(216, 176, 98, 0.55), 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+.plate-small {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  padding: 0.6em 1.2em 0.55em;
+  background: linear-gradient(180deg, #24473a, var(--enamel));
+  border-width: 2px;
+}
+
+/* ---------------------------------------
+ BUTTONS
+----------------------------------------- */
+.button {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: 4px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+.button-gold {
+  color: #1d1208;
+  background: linear-gradient(180deg, var(--gold-bright), #c9973f);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.button-ghost {
+  color: var(--cream);
+  border: 1px solid rgba(243, 231, 207, 0.6);
+  background: rgba(15, 21, 41, 0.45);
+}
+.button-ghost:hover {
+  background: rgba(243, 231, 207, 0.12);
+}
+
+/* ---------------------------------------
+ HEADER
+----------------------------------------- */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px clamp(20px, 5vw, 64px);
+}
+.logo img {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 34px);
+}
+.nav a {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.9;
+}
+.nav a:hover {
+  opacity: 1;
+  color: var(--gold-bright);
+}
+.nav .nav-track {
+  color: var(--gold-bright);
+  border: 1px solid rgba(226, 182, 94, 0.6);
+  border-radius: 4px;
+  padding: 8px 14px;
+  background: rgba(15, 21, 41, 0.45);
+  opacity: 1;
+}
+
+/* ---------------------------------------
+ HERO: the illustrated Valley of Tinkatoo
+----------------------------------------- */
+.hero {
+  position: relative;
+  min-height: min(100vh, 1000px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+@supports (min-height: 100svh) {
+  .hero {
+    min-height: min(100svh, 1000px);
+  }
+}
+.hero-art {
+  position: absolute;
+  inset: 0;
+}
+.hero-art img,
+.hero-art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-art img {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(15, 21, 41, 0.9) 0%, rgba(15, 21, 41, 0.72) 30%, rgba(15, 21, 41, 0) 52%),
+    linear-gradient(0deg, var(--night) 0%, rgba(15, 21, 41, 0) 20%);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  padding: 120px clamp(24px, 7vw, 120px) 80px;
+}
+.hero h1 {
+  font-size: clamp(46px, 6vw, 84px);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
+}
+.hero-lede {
+  font-size: 22px;
+  color: var(--muted);
+  max-width: 500px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* ---------------------------------------
+ THE WALL
+ Brick, lit from above by the gas lamps along the street
+----------------------------------------- */
+.wall {
+  position: relative;
+  padding: clamp(50px, 7vw, 90px) 20px clamp(60px, 8vw, 100px);
+  background: radial-gradient(ellipse 50% 320px at 20% 0, rgba(255, 176, 90, 0.2), transparent 75%),
+    radial-gradient(ellipse 50% 320px at 80% 900px, rgba(255, 176, 90, 0.16), transparent 75%),
+    radial-gradient(ellipse 50% 320px at 25% 1900px, rgba(255, 176, 90, 0.16), transparent 75%),
+    radial-gradient(ellipse 50% 320px at 75% 2900px, rgba(255, 176, 90, 0.16), transparent 75%),
+    radial-gradient(ellipse 50% 320px at 30% 3900px, rgba(255, 176, 90, 0.16), transparent 75%),
+    linear-gradient(rgba(12, 14, 30, 0.5), rgba(12, 14, 30, 0.5)), var(--brick);
+  background-size: auto, auto, auto, auto, auto, auto, 96px 48px;
+}
+.wall::before {
+  /* The street's shadow where it meets the wall */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  background: linear-gradient(180deg, var(--night), rgba(15, 21, 41, 0));
+}
+.wall > section {
+  max-width: 1100px;
+  margin: 0 auto clamp(70px, 9vw, 120px);
+}
+.wall > section:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------
+ PAPER
+ Notices, posters, and letters pinned up with brass tacks
+----------------------------------------- */
+.pinned {
+  display: flex;
+  justify-content: center;
+}
+.paper {
+  position: relative;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 30%, #f6ecd4 0%, var(--paper) 55%, #ddcba3 100%);
+  padding: clamp(36px, 5vw, 56px) clamp(26px, 5vw, 60px);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.4) inset, 0 22px 45px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.paper::before,
+.paper::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f6dd94, #9b7428 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+.paper::before {
+  left: 16px;
+}
+.paper::after {
+  right: 16px;
+}
+.paper h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+}
+.paper p {
+  color: var(--ink-soft);
+}
+.paper a {
+  color: var(--signal-red);
+}
+
+.notice {
+  max-width: 680px;
+  transform: rotate(-0.6deg);
+  text-align: center;
+}
+.notice-head {
+  font-family: var(--slab);
+  font-size: clamp(34px, 5vw, 54px);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--signal-red) !important;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 3px double rgba(42, 32, 24, 0.45);
+}
+.notice p {
+  font-size: 21px;
+}
+.notice-saying {
+  margin-top: 26px;
+  font-style: italic;
+  font-size: 23px !important;
+  color: var(--ink) !important;
+}
+.notice-sign {
+  font-family: var(--sans);
+  font-size: 13px !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------
+ COUNTDOWN: the station departure board
+----------------------------------------- */
+.station {
+  display: flex;
+  justify-content: center;
+}
+.board {
+  --flap-w: clamp(36px, 5.6vw, 70px);
+  width: 100%;
+  max-width: 900px;
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #16171b, #0b0c0f);
+  border: 3px solid #8f6a2a;
+  box-shadow: inset 0 0 0 4px #121316, inset 0 0 0 5px rgba(201, 151, 63, 0.35), 0 26px 60px rgba(0, 0, 0, 0.6);
+}
+.board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.board-head .plate {
+  margin: 0;
+}
+.board-clock {
+  font-family: var(--slab);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: #f2c25b;
+}
+.board-table {
+  font-family: var(--slab);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top: 1px solid rgba(243, 231, 207, 0.15);
+}
+.board-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 1.4fr 0.9fr;
+  gap: 12px;
+  padding: 12px 4px;
+  font-size: clamp(14px, 1.7vw, 19px);
+  color: #f3ead3;
+  border-bottom: 1px solid rgba(243, 231, 207, 0.15);
+}
+.board-cols {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(243, 231, 207, 0.5);
+}
+.board-status {
+  color: #8fe08a;
+}
+.board-status.departed {
+  color: #f2c25b;
+}
+.board-time {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 36px);
+  margin: clamp(22px, 3vw, 32px) 0 10px;
+}
+.board-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.flaps {
+  display: flex;
+  gap: 5px;
+}
+.board-label {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(243, 231, 207, 0.55);
+}
+.board-caption {
+  text-align: center;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+/* Split-flap digits */
+.flap {
+  position: relative;
+  width: var(--flap-w);
+  height: calc(var(--flap-w) * 1.38);
+  font-family: var(--slab);
+  font-size: calc(var(--flap-w) * 0.95);
+  line-height: 1;
+  perspective: calc(var(--flap-w) * 5);
+}
+.flap .half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  color: #f6edd6;
+  border: 1px solid #2a2b31;
+  backface-visibility: hidden;
+}
+.flap .half span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flap .top {
+  top: 0;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #2c2e35, #222329);
+}
+.flap .top span {
+  top: 0;
+}
+.flap .bottom {
+  bottom: 0;
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #1c1d22, #16171b);
+}
+.flap .bottom span {
+  bottom: 0;
+}
+/* The hinge across the middle, with a pin at each end */
+.flap::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-1px);
+  background: #050506;
+  z-index: 4;
+}
+.flap::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-2px);
+  background: radial-gradient(circle at 2px 2px, #9aa0ab 1.6px, transparent 2px) left / 4px 4px no-repeat,
+    radial-gradient(circle at 2px 2px, #9aa0ab 1.6px, transparent 2px) right / 4px 4px no-repeat;
+  z-index: 5;
+}
+.flap .fold-top {
+  z-index: 3;
+  transform-origin: bottom;
+  animation: fold-top 0.26s ease-in forwards;
+}
+.flap .fold-bottom {
+  z-index: 3;
+  transform-origin: top;
+  transform: rotateX(90deg);
+  animation: fold-bottom 0.24s 0.26s ease-out forwards;
+}
+@keyframes fold-top {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes fold-bottom {
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+/* ---------------------------------------
+ THE READING ROOM
+----------------------------------------- */
+.reading {
+  text-align: center;
+}
+.reading-body {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  text-align: left;
+}
+.reading-image {
+  border: 10px solid #3b2516;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px #c9a04c, 0 22px 50px rgba(0, 0, 0, 0.6);
+}
+.reading-card {
+  transform: rotate(0.8deg);
+}
+.reading-card h3 {
+  font-size: 30px;
+}
+.excerpt {
+  font-style: italic;
+  color: var(--ink) !important;
+}
+.excerpt::first-letter {
+  font-family: var(--display);
+  font-style: normal;
+  float: left;
+  font-size: 3.3em;
+  line-height: 0.82;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--signal-red);
+}
+.paper-link {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---------------------------------------
+ THE PRODUCTION REPORT
+----------------------------------------- */
+.ledger {
+  width: 100%;
+  max-width: 640px;
+  transform: rotate(0.5deg);
+  background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(70, 100, 150, 0.18) 39px 40px),
+    radial-gradient(ellipse at 50% 30%, #f6ecd4 0%, var(--paper) 55%, #ddcba3 100%);
+}
+.ledger-top,
+.poster-top {
+  font-family: var(--sans);
+  font-size: 13px !important;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.ledger h2 {
+  text-align: center;
+  margin-bottom: 4px;
+}
+.ledger-sub {
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 26px;
+}
+.ledger dl {
+  margin: 0;
+}
+.ledger dl div {
+  display: flex;
+  align-items: baseline;
+  padding: 7px 0;
+}
+.ledger dt {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  font-size: 20px;
+}
+/* Dotted leaders from each line to its figure */
+.ledger dt::after {
+  content: '';
+  flex: 1;
+  margin: 0 10px;
+  border-bottom: 2px dotted rgba(42, 32, 24, 0.4);
+  transform: translateY(-5px);
+}
+.ledger dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--ink);
+}
+.stamp {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  margin: 0;
+  padding: 4px 14px;
+  font-family: var(--slab);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(168, 41, 28, 0.72) !important;
+  border: 3px solid rgba(168, 41, 28, 0.6);
+  border-radius: 6px;
+  transform: rotate(-12deg);
+}
+
+/* ---------------------------------------
+ HELP WANTED
+----------------------------------------- */
+.poster {
+  width: 100%;
+  max-width: 600px;
+  transform: rotate(-0.9deg);
+  text-align: center;
+  border: 2px solid rgba(42, 32, 24, 0.25);
+  outline: 1px solid rgba(42, 32, 24, 0.25);
+  outline-offset: -12px;
+}
+.poster h2 {
+  font-family: var(--slab);
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 72px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--signal-red);
+  margin-bottom: 18px;
+}
+.workshops {
+  list-style: none;
+  margin: 24px auto;
+  padding: 0;
+  max-width: 420px;
+}
+.workshops li {
+  padding: 9px 0;
+  font-family: var(--display);
+  font-size: 22px;
+  border-bottom: 1px solid rgba(42, 32, 24, 0.2);
+}
+.workshops li:last-child {
+  border-bottom: 0;
+}
+.poster-foot {
+  font-style: italic;
+  margin: 0;
+}
+
+/* ---------------------------------------
+ THE DISPATCH YARD
+----------------------------------------- */
+.yard {
+  text-align: center;
+  max-width: 760px !important;
+}
+.yard p {
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+/* An old card railway ticket: notched ends, a printed border, and a stub
+   behind a line of perforations that bends as if about to be torn off */
+.ticket {
+  --ticket: #f1dfa9;
+  --ticket-ink: #7a1d13;
+  display: inline-block;
+  text-decoration: none;
+  color: var(--ticket-ink);
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.ticket-paper {
+  display: flex;
+  align-items: stretch;
+  /* Half-circle notches cut from each end */
+  -webkit-mask: radial-gradient(circle 13px at left center, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at right center, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 13px at left center, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at right center, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.ticket-body,
+.ticket-stub {
+  position: relative;
+  background: linear-gradient(180deg, #f6e8bd, var(--ticket) 60%, #e6cf8e);
+}
+.ticket-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 34px 18px 40px;
+  /* A thin printed border inset from the edge */
+  box-shadow: inset 0 0 0 7px var(--ticket), inset 0 0 0 8.5px rgba(122, 29, 19, 0.55);
+}
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 0 18px;
+  border-left: 2px dashed rgba(122, 29, 19, 0.45);
+  box-shadow: inset 0 7px 0 var(--ticket), inset 0 -7px 0 var(--ticket);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+}
+.ticket-top,
+.ticket-sub {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.ticket-main {
+  font-family: var(--slab);
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ticket-no {
+  font-family: var(--display);
+  font-size: 14px;
+}
+.ticket-serial {
+  font-family: var(--slab);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: #b3261a;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.ticket:hover,
+.ticket:focus-visible {
+  transform: rotate(0deg) translateY(-4px);
+  filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.6));
+}
+.ticket:hover .ticket-stub,
+.ticket:focus-visible .ticket-stub {
+  transform: perspective(300px) rotateY(-14deg);
+}
+.ticket:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 6px;
+}
+
+/* ---------------------------------------
+ LETTERS FROM TINKATOO
+----------------------------------------- */
+.letters {
+  display: flex;
+  justify-content: center;
+}
+.envelope {
+  width: 100%;
+  max-width: 680px;
+  transform: rotate(0.6deg);
+  /* Red and blue diagonal edging, like an old posted envelope */
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, #a8291c 0 14px, #f6ecd4 14px 22px, #284d8a 22px 36px, #f6ecd4 36px 44px) 10;
+}
+.envelope::before,
+.envelope::after {
+  display: none;
+}
+.postage {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 140px;
+  height: 90px;
+}
+.stamp-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 64px;
+  height: 78px;
+  background: radial-gradient(circle at 50% 22%, #ffd26a 5px, transparent 6px),
+    linear-gradient(162deg, transparent 49%, #2f7a45 50%) 0 14px / 50% 46px no-repeat,
+    linear-gradient(198deg, transparent 49%, #2f7a45 50%) 100% 14px / 50% 46px no-repeat,
+    linear-gradient(#5a3a1c, #5a3a1c) 50% 62px / 8px 8px no-repeat,
+    #a8291c;
+  border: 4px dotted #f6ecd4;
+  outline: 1px solid rgba(42, 32, 24, 0.3);
+}
+.postmark {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(42, 32, 24, 0.55);
+  border: 2px solid rgba(42, 32, 24, 0.4);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+.envelope h2 {
+  max-width: 70%;
+}
+.subscribe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 14px;
+  margin-top: 26px;
+}
+.subscribe label {
+  flex-basis: 100%;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.subscribe input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgba(42, 32, 24, 0.45);
+  padding: 6px 2px;
+}
+.subscribe input::placeholder {
+  color: rgba(42, 32, 24, 0.35);
+}
+.subscribe input:focus {
+  outline: none;
+  border-bottom-color: var(--signal-red);
+}
+.subscribe button {
+  font-family: var(--slab);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6ecd4;
+  background: var(--signal-red);
+  border: 0;
+  border-radius: 4px;
+  padding: 12px 20px 10px;
+  cursor: pointer;
+}
+.subscribe button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.subscribe-status {
+  min-height: 1.6em;
+  margin: 14px 0 0;
+  font-style: italic;
+}
+
+/* ---------------------------------------
+ FOOTER
+----------------------------------------- */
+.site-footer {
+  background: #0b1020;
+  border-top: 3px solid #8f6a2a;
+  padding: 44px clamp(20px, 5vw, 64px) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+.footer-brand img {
+  display: block;
+  height: 18px;
+  width: auto;
+  margin-bottom: 12px;
+}
+.footer-brand p {
+  margin: 0;
+  font-style: italic;
+  color: var(--muted);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-links a {
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.8;
+}
+.footer-links a:hover {
+  opacity: 1;
+  color: var(--gold-bright);
+}
+.footer-small {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: rgba(243, 231, 207, 0.45);
+}
+
+/* ---------------------------------------
+ SMALLER SCREENS
+----------------------------------------- */
+@media (max-width: 900px) {
+  .reading-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 18.5px;
+  }
+  .site-header {
+    padding: 18px 16px;
+  }
+  .logo img {
+    height: 17px;
+  }
+  .nav a:not(.nav-track) {
+    display: none;
+  }
+  /* On a phone the town sits above the words, instead of behind them */
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+  .hero-art {
+    position: relative;
+    height: 64vh;
+    max-height: 560px;
+  }
+  .hero-art img {
+    object-position: 74% 50%;
+  }
+  .hero::after {
+    bottom: auto;
+    height: 64vh;
+    max-height: 560px;
+    background: linear-gradient(0deg, var(--night) 0%, rgba(15, 21, 41, 0) 35%),
+      linear-gradient(180deg, rgba(15, 21, 41, 0.6) 0%, rgba(15, 21, 41, 0) 22%);
+  }
+  .hero-content {
+    margin-top: -40px;
+    padding: 0 20px 20px;
+  }
+  .hero-lede {
+    font-size: 19px;
+  }
+  .wall {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .paper,
+  .notice,
+  .reading-card,
+  .ledger,
+  .poster,
+  .envelope {
+    transform: none;
+  }
+  .board {
+    --flap-w: min(28px, 7vw);
+    padding: 14px;
+  }
+  .board-head .plate {
+    font-size: 16px;
+  }
+  .board-clock {
+    font-size: 13px;
+  }
+  .board-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    font-size: 13px;
+  }
+  .board-cols {
+    display: none;
+  }
+  .board-time {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .flaps {
+    gap: 3px;
+  }
+  .board-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+  .board-caption {
+    font-size: 17px;
+  }
+  .ledger dt {
+    font-size: 17px;
+  }
+  .ledger dd {
+    font-size: 18px;
+  }
+  .stamp {
+    font-size: 17px;
+    right: 14px;
+    bottom: 12px;
+  }
+  .postage {
+    transform: scale(0.75);
+    transform-origin: top right;
+    right: 12px;
+  }
+  .envelope h2 {
+    max-width: 62%;
+  }
+  .subscribe input {
+    flex-basis: 100%;
+  }
+  .ticket-body {
+    padding: 16px 18px 14px 26px;
+  }
+  .ticket-stub {
+    padding: 0 18px 0 12px;
+  }
+  .ticket-main {
+    font-size: 19px;
+  }
+  .ticket-top,
+  .ticket-sub {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+  .ticket-serial {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flap .fold-top,
+  .flap .fold-bottom {
+    animation: none;
+    display: none;
+  }
+  .ticket,
+  .ticket-stub {
+    transition: none;
+  }
+}
