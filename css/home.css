@@ -238,6 +238,21 @@ p {
   object-fit: cover;
   object-position: 65% 50%;
 }
+/* The 3D Valley of Tinkatoo fades in over the still once it's ready */
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.hero-scene.ready {
+  opacity: 1;
+}
+.hero-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .hero::after {
   content: '';
   position: absolute;
@@ -725,6 +740,11 @@ p {
     height: 64vh;
     max-height: 560px;
     object-position: 74% 50%;
+  }
+  .hero-scene {
+    bottom: auto;
+    height: 64vh;
+    max-height: 560px;
   }
   .hero::after {
     bottom: auto;
